@@ -80,6 +80,7 @@
   .seg.hot small{color:var(--volt-hot)}
   @keyframes grow{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
   @media(prefers-reduced-motion:reduce){.seg{animation:none}.ticker div{animation:none}}
+  .seg .when{display:none}
   .legend{margin-top:20px;font-size:.92rem;color:var(--dim)}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin:0 8px 0 0;border:1px solid var(--line);background:var(--navy-2)}
   .legend i.h{border-color:var(--volt);box-shadow:0 0 10px rgba(91,140,255,.5)}
@@ -152,7 +153,7 @@
   footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:.88rem;color:var(--dim)}
   footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
-  @media (max-width:860px){
+  @media (max-width:900px){
     .hero{padding:40px 0 32px}
     .hero-sub,.day-head,.run-grid,.stack-grid,.partner-grid,.layers-head{grid-template-columns:1fr;gap:32px}
     .map{grid-template-columns:1fr}
@@ -160,9 +161,21 @@
     nav .links{display:none}
     .breaks{grid-template-columns:1fr}
     .breaks div,.breaks div:nth-child(2),.breaks div:last-child{padding:22px 0;border-right:none;border-bottom:1px solid var(--line)}
-    .hours{font-size:.66rem}
-    .seg{padding:8px;min-height:64px;font-size:.74rem}
-    .seg small{display:none}
+    /* timeline restacks as vertical rows on small screens */
+    .hours{display:none}
+    .track{margin-top:28px}
+    .lane{display:flex;flex-direction:column;gap:10px;margin-top:0;position:relative;padding-left:22px}
+    .lane::before{content:"";position:absolute;left:5px;top:12px;bottom:12px;width:2px;background:var(--line)}
+    .seg{min-height:0;padding:16px 16px 16px 18px;font-size:1rem;position:relative;animation:fade .6s ease both}
+    .seg::before{content:"";position:absolute;left:-22px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--navy);border:2px solid var(--line)}
+    .seg.hot::before{border-color:var(--volt);box-shadow:0 0 12px var(--volt)}
+    .seg.dose::before{border-color:#2F4A8A}
+    .seg .when{display:block;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:8px}
+    .seg.hot .when{color:var(--volt)}
+    .seg small{display:block;font-size:.88rem;margin-top:8px}
+    .legend{margin-top:22px;display:grid;gap:8px}
+    .legend i.c{margin-left:0}
+    @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
     .run li{grid-template-columns:1fr;gap:8px}
     .sticky{position:static}
     .two{grid-template-columns:1fr}
@@ -222,11 +235,11 @@
         <span>Days before</span><span></span><span>7am</span><span>8am</span><span>10am</span><span>12pm</span><span>2pm</span><span>4pm</span><span>After</span>
       </div>
       <div class="lane">
-        <div class="seg pre hot">Prior authorization<small>Payer criteria, failed-trial history, medical-necessity letter. Weeks, per patient.</small></div>
-        <div class="seg rems hot">REMS check<small>Site, prescriber, patient. Verified by hand.</small></div>
-        <div class="seg dose">Dosing and monitoring<small>Two clinicians present. Vitals, observations, timed notes, discharge criteria.</small></div>
-        <div class="seg doc hot">Documentation<small>Built for the payer, not the chart.</small></div>
-        <div class="seg claim hot">Claim<small>Codes, attachments, appeals.</small></div>
+        <div class="seg pre hot"><span class="when">Days before</span>Prior authorization<small>Payer criteria, failed-trial history, medical-necessity letter. Weeks, per patient.</small></div>
+        <div class="seg rems hot"><span class="when">Morning of</span>REMS check<small>Site, prescriber, patient. Verified by hand.</small></div>
+        <div class="seg dose"><span class="when">8am – 4pm</span>Dosing and monitoring<small>Two clinicians present. Vitals, observations, timed notes, discharge criteria.</small></div>
+        <div class="seg doc hot"><span class="when">Same day</span>Documentation<small>Built for the payer, not the chart.</small></div>
+        <div class="seg claim hot"><span class="when">After</span>Claim<small>Codes, attachments, appeals.</small></div>
       </div>
       <div class="legend"><i class="h"></i>Administrative time, where launches stall<i class="c"></i>Clinical time, protected</div>
     </div>
