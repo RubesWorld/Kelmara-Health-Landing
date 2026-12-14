@@ -3,432 +3,1160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kelmara Health · Vela</title>
-<meta name="claude:search" content="Marketing website for Kelmara Health and Vela, a bilingual English and Spanish speech practice partner for people with aphasia after a stroke. It opens on a hand-lettered hospital room whiteboard, then shows a six-day stay chart, a working tablet exercise, a paced conversation transcript, hospital wayfinding signs for the care journey, a therapist's weekly report and a pilot request form. Calm green and white editorial design with large, legible type.">
+<title>Kelmara Health · Vela for clinics</title>
+<meta name="description" content="Vela guides the speech practice a therapist sets, at home, between visits. For outpatient clinics working with people who have aphasia after a stroke.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1915" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kelmara Health">
+<meta property="og:title" content="Vela for clinics · Kelmara Health">
+<meta property="og:description" content="Speech therapy is an hour or two a week. Vela guides the practice you set for the rest of it, in English or Spanish, and shows you what happened.">
+<meta property="og:image" content="https://kelmara-health-landing.vercel.app/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A patient at a kitchen table with a tablet that reads: From your therapist. Naming practice, 10 minutes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 11c3-4 7-4 10 0s7 4 10 0' fill='none' stroke='%230b5945' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='22' r='5' fill='%2313201b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Familjen+Grotesk:wght@500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Atkinson+Hyperlegible+Mono:wght@500&amp;family=Newsreader:opsz,wght@6..72,400..500&amp;display=swap">
+<!-- The wordmark's own face, cut down to the letters in "Kelmara Health". -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;text=Kelmar%20Hth&amp;display=swap">
 <style>
-/* VOICE calm and plain, a family's story told so a hospital will trust it
-   IDEA the things in a stroke patient's room: the room whiteboard, the tablet on the tray table, the wayfinding signs, the therapist's printout
-   PICTURE a hand-lettered room whiteboard where Vela's sessions sit beside the nurse's name and the one therapy visit
-   COLOUR white ground, sea-glass green fields, green-black ink, marker blue and green on the board
-   TYPE Familjen Grotesk for headings, Atkinson Hyperlegible for reading, Kalam for marker handwriting
-   LAYOUT laptop: headline left, whiteboard right at 60%; phone: headline, whiteboard, buttons, then one object per section */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1916);--ink:light-dark(#13201c,#eaf3ef);--mut:light-dark(#4a5a54,#a9bbb4);--rule:light-dark(#dfe9e4,#26352f);--sea:light-dark(#d7ebe2,#16251f);--sea2:light-dark(#eef6f2,#13201b);--green:light-dark(#0f5b47,#6fd3b4);--sky:light-dark(#6f9fd3,#86b0de);--gold:light-dark(#d4a22a,#e8c25a);--paper:light-dark(#ffffff,#1a2622);--mblue:#1d4c9c;--mgreen:#13784f}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* Vela for clinics. Tokens first; every component below uses only these. */
+:root{
+  /* Colour. Four hues (OKLCH): green 170 is the brand and marks practice, rust 51 marks therapy visits,
+     gold 76 the family guide, blue 250 life after discharge. Every shade keeps its family's hue. */
+  color-scheme:light;
+  --bg:#fff;--paper:#fff;--ink:#13201b;--mut:#44564f;--rule:#c2d6ce;--pane:#c2d8cf;--sea:#d6ebe3;--sea2:#eef6f3;--green:#0b5945;
+  --cream:#fcf4e9;--gold:#a57211;--goldInk:#9b6902;--visit:#944a14;--sky:#356fa7;--focus:#1668ae;
+  /* Fixed surfaces: the dark bands and the sample tablet look the same in both themes. */
+  --transcript:#0f1c17;--dialogue:#e6f0ec;--dialogueMuted:#b9cbc4;--divider:#2c3d37;--time:#8fa59c;--speaker:#90d8be;--patient:#fdcf8c;--focusDark:#96c9ff;--focusLight:#1668ae;
+  --deviceInk:#13201b;--deviceMuted:#4a5a54;--bezel:#121816;--screen:#fbfcfb;--picture:#eef6f3;--signGreen:#0f5b47;--white:#fff;
+  --shade:#0f1c17; /* shadows are tinted with the page green, never black */
+  /* Type. Newsreader speaks for the company: headlines and the founder's letter. Atkinson Hyperlegible is
+     everything read at text size, and every figure (its zero is slashed). Its mono is for chart axes only. */
+  --display:Newsreader,Georgia,serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace;
+  /* Shape, space, motion */
+  --r-xs:2px;--r-s:4px;--r-m:10px;--r-l:14px;--r-xl:34px;
+  --gap:clamp(24px,4vw,56px);
+  --ease:cubic-bezier(.3,.7,.2,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1915;--paper:#1a2622;--ink:#eaf3ef;--mut:#b6cbc3;--rule:#415950;--pane:#364f46;--sea:#162b24;--sea2:#13201b;--green:#77dab9;--cream:#29241d;--gold:#f6ba5e;--goldInk:#f6ba5e;--visit:#ffc9ab;--sky:#85b0de;--focus:#96c9ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1915;--paper:#1a2622;--ink:#eaf3ef;--mut:#b6cbc3;--rule:#415950;--pane:#364f46;--sea:#162b24;--sea2:#13201b;--green:#77dab9;--cream:#29241d;--gold:#f6ba5e;--goldInk:#f6ba5e;--visit:#ffc9ab;--sky:#85b0de;--focus:#96c9ff}
+
+/* Base */
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.06;letter-spacing:-.025em;text-wrap:balance;margin:0}
-h1{font-size:clamp(42px,5.4vw,70px)}
-h2{font-size:clamp(32px,3.8vw,50px)}
-h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
-p{margin:0 0 1em;max-width:62ch}
+html{scroll-padding-top:80px;scroll-behavior:smooth;font-optical-sizing:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--body);overflow-x:clip}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.06;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,3.9vw,54px);letter-spacing:-.03em}
+h2{font-size:clamp(32px,3.3vw,46px);letter-spacing:-.025em}
+h3{font:700 20px/1.25 var(--body);margin:0}
+p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
 a{color:inherit;text-underline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.sea{background:var(--sea)}
-.sea2{background:var(--sea2)}
-.dark{background:#0f1c18;color:#e6f0ec}
+a:hover{text-decoration-thickness:2px}
+/* Source links keep a quiet underline, so a block of citations does not read as one heavy rule. */
+:is(.src,.refs) a{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+:is(.src,.refs) a:hover{text-decoration-color:currentColor}
+figure{margin:0}
+button,.btn{white-space:nowrap}
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .lede{font-size:clamp(19px,1.7vw,22px)}
 .mut{color:var(--mut)}
 .small{font-size:15px;color:var(--mut)}
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px)}
+.src{font-size:14px;color:var(--mut)}
+h2+p{margin-top:18px}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;padding:12px 16px;border-radius:var(--r-m);background:var(--ink);color:var(--bg);font-weight:700}
+.skip:focus{top:12px}
+/* Chart axes and timestamps are the only monospace text. */
+.matrix,.tl time{font:500 14px/1.4 var(--mono);font-variant-numeric:slashed-zero}
+
+/* Layout. Every band shares one left edge and one centre line. */
+.wrap{width:100%;max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.sea{background:var(--sea)}
+.sea2{background:var(--sea2)}
+.cream{background:var(--cream)}
+.dark{--bg:var(--transcript);--ink:var(--dialogue);--mut:var(--dialogueMuted);--rule:var(--divider);--green:var(--speaker);--focus:var(--focusDark);background:var(--bg);color:var(--ink)}
+.opening,.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:center}
+.split.top{align-items:start}
+/* Headings come first in the source, so they lead on a phone. On a wide screen the demo takes the left column. */
+@media(min-width:961px){
+.flip>:first-child{order:2}
+#see .split{grid-template-rows:1fr auto auto 1fr;row-gap:0}
+#see .ipad{grid-column:1;grid-row:1/-1}
+#see .intro{grid-column:2;grid-row:2}
+#see .notes{grid-column:2;grid-row:3}
+}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px/1 "Familjen Grotesk",sans-serif;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px/1 "Familjen Grotesk",var(--body);letter-spacing:-.01em}
 .brand svg{width:28px;height:28px}
 .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap;align-items:center}
-.links a{text-decoration:none;font-size:16px}
-.links a:hover{text-decoration:underline}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:10px;font:700 18px/1 "Atkinson Hyperlegible",sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
+/* The hover highlight is padded past the words, and pulled back by the same margin so the words stay put. */
+.jump{text-decoration:none;font-size:16px;padding:6px 10px;margin:-6px -10px;border-radius:var(--r-m);transition:background-color .15s var(--ease)}
+.jump:hover{background:var(--sea)}
+
+/* Controls. One corner radius, one hover, one press. */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:var(--r-m);font:700 18px/1 var(--body);text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink);transition:background-color .15s var(--ease),transform .1s var(--ease)}
+.btn:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 .btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:color-mix(in srgb,var(--ink) 82%,var(--bg))}
 .btn.sm{min-height:44px;font-size:16px;padding:0 16px}
-:is(a,button,input,select,textarea):focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-.lang{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
-.lang button{border:0;background:transparent;color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;padding:0 13px;min-height:40px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,64px);align-items:center}
-.hero h1{margin-bottom:22px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.board{position:relative;padding:14px;border-radius:10px;background:linear-gradient(145deg,#e9eeec,#a9b3b0 45%,#d8dfdc);box-shadow:0 30px 50px -30px rgba(10,30,25,.55)}
-.surface{position:relative;background:linear-gradient(160deg,#ffffff 0%,#f6f9f8 55%,#eef3f1 100%);border-radius:4px;padding:clamp(18px,2.4vw,30px);color:#1b2421;overflow:hidden}
-.surface:after{content:"";position:absolute;inset:-40% 40% auto -20%;height:120%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);pointer-events:none}
-.bhead{font:700 15px/1.2 "Familjen Grotesk",sans-serif;color:#fff;background:#0f5b47;display:inline-block;padding:6px 12px;border-radius:3px;margin-bottom:12px}
-.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;align-items:baseline;padding:9px 0;border-bottom:2px solid #cfdad6}
-.lbl{font:600 16px/1.2 "Familjen Grotesk",sans-serif;color:#3d4a46}
-.hand{font-family:Kalam,"Comic Sans MS",cursive;font-size:clamp(22px,2.2vw,28px);line-height:1.15}
-.hb{color:var(--mblue)}.hg{color:var(--mgreen)}.hk{color:#222}
-.circle{border:2.5px solid #c03a31;border-radius:50% 46% 52% 48%;padding:0 10px;margin-left:-6px}
-.memo{position:absolute;right:clamp(14px,3vw,34px);bottom:clamp(12px,2.4vw,24px);transform:rotate(-3deg);background:#fff2a8;color:#2a2a1f;font:400 20px/1.2 Kalam,cursive;padding:14px 16px 12px;width:min(46%,230px);box-shadow:0 10px 18px -10px rgba(0,0,0,.35)}
-.memo:before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a8a,#c23b2e)}
-.spacer{height:96px}
-.tray{position:relative;height:16px;margin:10px 6% -6px;background:linear-gradient(#b9c3c0,#8f9a96);border-radius:0 0 6px 6px}
-.mk{position:absolute;top:-6px;left:12%;height:12px;width:88px;border-radius:6px;background:linear-gradient(#2b63c4,#173e86)}
-.mk:after{content:"";position:absolute;right:-14px;top:2px;width:16px;height:8px;border-radius:0 4px 4px 0;background:#e9ecef}
-.mk.g{left:auto;right:18%;background:linear-gradient(#1e9a68,#0f6544)}
-.say{font-size:clamp(28px,3.6vw,46px);font-family:"Familjen Grotesk",sans-serif;font-weight:600;line-height:1.15;letter-spacing:-.02em;max-width:34ch}
-.say span{display:block;color:var(--mut)}
-.say span:last-child{color:var(--ink)}
-.week{margin:48px 0 0;border-top:2px solid var(--ink);padding-top:22px}
-.wk-top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:18px}
-.seg{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
-.seg button{border:0;background:transparent;color:var(--ink);font:700 16px/1 "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 16px;cursor:pointer}
+.seg,.lang{display:inline-flex;border-radius:var(--r-m);overflow:hidden}
+.seg{border:2px solid var(--ink)}
+.lang{border:1px solid var(--rule)}
+:is(.seg,.lang) button{border:0;background:transparent;color:var(--ink);font:700 16px/1 var(--body);min-height:44px;padding:0 16px;cursor:pointer;transition:background-color .15s var(--ease)}
+.lang button{font-size:15px;min-height:40px;padding:0 13px}
+:is(.seg,.lang) button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.tally{font-size:17px}
-.tally b{font:600 24px/1 "Familjen Grotesk",sans-serif}
-.grid{display:grid;grid-template-columns:40px repeat(6,minmax(0,1fr));gap:8px}
-.dh{font-size:15px;line-height:1.25;padding-bottom:6px}
-.dh b{display:block;font-size:16px}
-.hours{position:relative;height:300px}
-.hours span{position:absolute;right:4px;font-size:13px;color:var(--mut);transform:translateY(-50%)}
-.col{position:relative;height:300px;background:repeating-linear-gradient(to bottom,var(--rule) 0 1px,transparent 1px calc(100%/12));border-left:1px solid var(--rule)}
-.blk{position:absolute;left:4px;right:4px;border-radius:3px;transition:opacity .35s,transform .35s;transform-origin:top}
-.blk.slp{background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:2px 6px;line-height:1.1;overflow:hidden}
-.blk.prac{background:var(--green)}.blk.fam{background:var(--gold)}.blk.exp{background:var(--sky)}
-.blk.off{opacity:0;transform:scaleY(.2)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-2px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:56px}
-.facts>div{border-top:1px solid var(--rule);padding-top:16px}
-.big{font:600 clamp(38px,4.4vw,56px)/1 "Familjen Grotesk",sans-serif;letter-spacing:-.03em;margin-bottom:10px;white-space:nowrap}
-.src{font-size:14px;color:var(--mut)}
-.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center}
-.split.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.ipad{background:#121815;border-radius:34px;padding:22px;box-shadow:0 40px 60px -40px rgba(0,0,0,.6)}
-.scr{background:#fbfcfb;color:#13201c;border-radius:14px;padding:clamp(16px,2.4vw,28px);display:grid;gap:16px}
-.st{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:#4a5a54}
-.st b{color:#13201c;font-size:17px}
-.pill{border:1.5px solid #13201c;border-radius:8px;padding:3px 9px;font-weight:700;font-size:14px;color:#13201c}
-.pic{background:#eef6f2;border-radius:12px;display:grid;place-items:center;padding:12px}
-.pic svg{width:min(260px,70%);height:auto}
-.q{font:600 clamp(24px,2.6vw,32px)/1.15 "Familjen Grotesk",sans-serif;text-align:center}
-.cue{min-height:1.6em;text-align:center;font-size:20px;color:#0f5b47;font-weight:700}
-.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ab button,.sc button{min-height:58px;border-radius:12px;font:700 18px/1.1 "Atkinson Hyperlegible",sans-serif;cursor:pointer;border:2px solid #13201c;background:#fff;color:#13201c}
-.ab button:first-child{background:#13201c;color:#fff}
-.sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px dashed #b7c6c0;padding-top:14px}
-.sc p{grid-column:1/-1;margin:0;font-size:14px;color:#4a5a54;text-align:center}
-.sc button{min-height:50px;font-size:16px}
-.sc button.on{background:#0f5b47;border-color:#0f5b47;color:#fff}
-.notes h3{margin:26px 0 6px}
-.notes p{margin:0}
-.tx{border-top:1px solid #2c3d37;font-size:19px}
-.tl{display:grid;grid-template-columns:3.6em 5.4em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #2c3d37;align-items:baseline}
-.tl time{font-variant-numeric:tabular-nums;color:#8fa59d;font-size:15px}
-.tl .who{font-weight:700;font-size:16px;color:#8fd8bf}
-.tl.pt .who{color:#f2d48a}
-.gap{padding:14px 0;border-bottom:1px solid #2c3d37;color:#8fa59d;font-size:16px;display:flex;align-items:center;gap:12px}
-.gap i{flex:1;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#2c3d37 0 8px,transparent 8px 14px)}
-.signs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:40px}
-.sign{background:#0f5b47;color:#fff;border-radius:8px;padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;min-height:120px}
-.sign .ar{font:700 30px/1 "Familjen Grotesk",sans-serif}
-.sign b{font:700 22px/1.1 "Familjen Grotesk",sans-serif}
-.sign:last-child{background:var(--ink);color:var(--bg)}
-.under{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
-.under p{font-size:16px;margin:0}
-.sheet{background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:clamp(18px,2.6vw,34px);box-shadow:0 24px 40px -30px rgba(0,0,0,.35)}
-.sheet header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
-.sheet header b{font:700 20px/1.2 "Familjen Grotesk",sans-serif}
+.lang button[aria-pressed=true]{background:var(--pane)}
+:is(.seg,.lang) button:focus-visible{outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--bg)}
+:is(.btn,.ab button,.sc button):active{transform:translateY(1px)}
+.lede+.seg{margin-top:26px}
+
+/* Hero */
+#top{padding-block:clamp(64px,7vw,110px)}
+@media(min-width:961px){#top{min-height:min(calc(100svh - 62px),880px);display:grid;align-items:center}}
+h1+.lede{margin:26px 0 30px;max-width:39ch;color:var(--mut);line-height:1.45}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.roomfig figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;min-height:3em;margin-top:14px;font-size:15px;line-height:1.45;color:var(--mut)}
+.roomfig [data-time]{display:none}
+.roomfig [data-time].current{display:block;flex:1;text-wrap:balance}
+.ctrl{flex:none;display:flex;align-items:center;margin:-6px -8px 0 0}
+.dots{display:flex}
+.dots button,.pp{width:26px;height:32px;padding:0;border:0;border-radius:var(--r-s);background:none;color:var(--mut);cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rule);box-shadow:inset 0 0 0 1px var(--mut);transition:background-color .3s var(--ease),transform .3s var(--ease)}
+.dots button:hover::before{background:var(--mut)}
+.dots button[aria-current="true"]::before{background:var(--green);box-shadow:none;transform:scale(1.25)}
+/* The pause button shows two bars; once paused it shows a play triangle. */
+.pp{margin-right:6px}
+.pp::before{content:"";box-sizing:content-box;width:3px;height:11px;border-inline:3px solid currentColor}
+.pp[aria-pressed="true"]::before{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
+.pp:hover{color:var(--ink)}
+:is(.dots button,.pp):focus-visible{outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){.pp{display:none}}
+
+/* Hero scene. Only transform and opacity animate, plus two small fills, so it stays smooth. */
+.scene{display:block;width:100%;height:auto;border-radius:var(--r-s)}
+.scene .hr,.scene .mn{transform-origin:300px 92px}
+.scene .hr{transform:rotate(60deg)}
+.scene .mn{transform:rotate(0deg)}
+.scene .sun,.scene .ambient,.scene .lamp{opacity:0}
+.scene[data-phase="monday"]{--sky:#edd5b4;--light:#ffdfb2;--level:.2;--angle:42deg;--sun:translate(170px,120px)}
+.scene[data-phase="wednesday"]{--sky:#c3d9f1;--light:#e2fff3;--level:.32;--angle:6deg;--sun:translate(105px,106px)}
+.scene[data-phase="friday"]{--sky:#d6956f;--light:#fac77b;--level:.1;--angle:-18deg;--sun:translate(174px,177px)}
+.scene .beam{transform-origin:52px 366px;transform:skewX(var(--angle,24deg));fill:var(--light,#c0d3e7);opacity:var(--level,.06)}
+.scene .sun{transform:var(--sun,translate(80px,220px))}
+.scene:not([data-phase="night"]) .sky{fill:var(--sky)}
+.scene:not([data-phase="night"]) .sun{opacity:1}
+.scene:not([data-phase="night"]) .luna{opacity:0}
+.scene:not([data-phase="night"]) .ambient{opacity:var(--level)}
+.scene:not([data-phase="night"]) .glowc{opacity:.05}
+.scene[data-phase="friday"] .lamp{opacity:.45}
+.scene[data-phase="night"] .lamp{opacity:1}
+.scene [data-card]{opacity:0;visibility:hidden}
+.scene [data-card].current{opacity:1;visibility:visible}
+.scene .cards{font:30px var(--body);fill:var(--deviceInk)}
+.scene .cards .label{font:700 28px var(--body);fill:var(--signGreen)}
+.scene .cards .night .label{fill:var(--speaker)}
+.scene .wave path{transform-box:fill-box;transform-origin:center}
+.scene .w2,.scene .w3{opacity:0}
+.scene .person{transform-origin:256px 334px}
+@media(prefers-reduced-motion:no-preference){
+.scene.play :is(.hr,.mn,.sky,.sun,.luna,.ambient,.beam,.glowc,.lamp){transition:transform 1.5s ease-in-out,opacity 1.5s ease,fill 1.5s ease}
+.scene.play [data-card]{transition:opacity .4s ease,visibility 0s .4s}
+.scene.play [data-card].current{transition-delay:.65s}
+.scene.play[data-phase="wednesday"] .wave path{animation:listen .65s ease-in-out infinite alternate}
+.scene.play .wave path:nth-child(even){animation-delay:-.4s}
+/* Each word and its counter fade as one group, and one is fully out before the next comes in. */
+.scene.play[data-phase="wednesday"] .w1{animation:w1 6.4s linear both}
+.scene.play[data-phase="wednesday"] .w2{animation:w2 6.4s linear both}
+.scene.play[data-phase="wednesday"] .w3{animation:w3 6.4s linear both}
+@keyframes w1{0%,37%{opacity:1}40%,100%{opacity:0}}
+@keyframes w2{0%,40%{opacity:0}43%,66%{opacity:1}69%,100%{opacity:0}}
+@keyframes w3{0%,69%{opacity:0}72%,100%{opacity:1}}
+.scene.paused *{animation-play-state:paused!important}
+.scene.play.opening .screen{animation:wake .55s ease-out}
+.scene.play .person{animation:breath 4s ease-in-out infinite}
+@keyframes listen{to{transform:scaleY(.32)}}
+@keyframes wake{from{opacity:0}}
+@keyframes breath{50%{transform:scaleY(1.014)}}
+}
+
+
+/* Week grids */
+#room{padding-block:72px}
+.chartHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:24px}
+.chartHead strong{font:400 36px/1 var(--display);letter-spacing:-.03em}
+.chartHead span{font-size:15px;color:var(--mut)}
+.matrix{display:grid;grid-template-columns:4em repeat(24,1fr);gap:clamp(3px,.43vw,7px);align-items:center;color:var(--mut)}
+.matrix small{grid-column:span 6;font-size:13px}
+.matrix i{background:var(--pane);height:clamp(27px,3.1vw,46px);border-radius:var(--r-xs)}
+.matrix .slp,.key i,.legend .slp{background:var(--visit)}
+.matrix .fam,.legend .fam{background:var(--gold)}
+.matrix .prac,.legend .prac{background:var(--green)}
+.key{display:flex;align-items:flex-start;gap:10px;margin:24px 0 0;max-width:none;font-size:15px;line-height:1.45;color:var(--visit)}
+.key i{flex:none;width:12px;height:16px;border-radius:var(--r-xs);margin-top:3px}
+.week{margin-top:36px}
+.week .matrix{margin:28px 0}
+.wk-top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.wk-top p{margin:0;max-width:52ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:var(--r-xs);margin-right:8px;vertical-align:-2px}
+.tally{max-width:none;margin:18px 0 0;font-size:22px;line-height:1.35}
+.tally b{font-size:32px;line-height:1;color:var(--green)}
+@media(prefers-reduced-motion:no-preference){.fill{animation:light .5s var(--ease) both;animation-delay:var(--delay)}@keyframes light{from{transform:scale(.8);opacity:.6}}}
+
+/* Evidence. It continues the band above it, so it has no top padding of its own. */
+#evidence{padding-top:0}
+#evidence .split{margin-top:44px}
+.big{font:700 clamp(50px,7vw,98px)/1 var(--body);letter-spacing:-.035em;color:var(--green);margin-bottom:12px;white-space:nowrap}
+.finding{font-size:clamp(19px,1.7vw,22px);line-height:1.5}
+
+/* Four jobs. --accent is the colour the same activity has in the week grid. */
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:52px}
+.pillar{--accent:var(--green);border-top:3px solid var(--accent);padding-top:18px}
+.pillar:nth-child(2){--accent:var(--goldInk)}
+.pillar:nth-child(3){--accent:var(--visit)}
+.pillar:nth-child(4){--accent:var(--sky)}
+.pillar h3{font:500 clamp(26px,2.3vw,32px)/1.1 var(--display);letter-spacing:-.01em}
+.pillar .when{margin:6px 0 16px;font-size:15px;color:var(--accent)}
+.pillar .why{margin:0 0 8px}
+.pillar ul{list-style:none;margin:0;padding:0;font-size:16px;color:var(--mut)}
+.pillar li{padding:5px 0}
+
+/* Weekly summary */
+.sheet{background:var(--paper);color:var(--ink);border-radius:var(--r-s);padding:clamp(18px,2.6vw,34px);box-shadow:0 0 0 1px color-mix(in srgb,var(--shade) 9%,transparent),0 2px 6px color-mix(in srgb,var(--shade) 8%,transparent),0 24px 40px -24px color-mix(in srgb,var(--shade) 38%,transparent)}
+.sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
+.sheet header b{font-size:20px;line-height:1.2}
 table{width:100%;border-collapse:collapse;font-size:16px}
-th{text-align:left;font-weight:700;font-size:14px;color:var(--mut);padding:10px 6px;border-bottom:1px solid var(--rule)}
-td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{text-align:left;font-weight:700;font-size:14px;color:var(--mut);padding:10px 6px}
+td{padding:10px 6px;border-top:1px solid var(--rule);vertical-align:middle}
+tr:first-child td{border-top:0}
+.sheet :is(th,td):first-child{padding-left:0}
+.sheet :is(th,td):last-child{padding-left:18px;padding-right:0}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sp{width:110px;height:28px;display:block}
-.sug{margin-top:16px;background:var(--sea2);border-radius:8px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.sp{width:110px;height:28px;display:block;overflow:visible}
+.defs{margin:12px 0 0;max-width:none;font-size:14px;color:var(--mut)}
+/* The suggestion highlight reaches past the text column on both sides. */
+.sug{--bleed:16px;margin:16px calc(-1*var(--bleed)) 0;padding:14px var(--bleed);background:var(--sea2);border-radius:var(--r-m);display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .sug span{font-size:17px}
-.letter{background:var(--paper);color:var(--ink);border-radius:4px;padding:clamp(22px,3.4vw,48px);box-shadow:0 24px 40px -30px rgba(0,0,0,.3);font-size:20px;line-height:1.6;border:1px solid var(--rule)}
-.letter p{max-width:none}
-.sig{font:700 36px/1 Kalam,cursive;color:var(--mblue);margin-top:8px}
-.fast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
-.fast div{border:2px solid var(--ink);border-radius:8px;padding:12px 14px;font-size:16px}
-.fast b{font:700 32px/1 "Familjen Grotesk",sans-serif;display:block}
+.sug>span:first-child{text-wrap:balance}
+.sug .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Sample tablet. It stays light in both themes, so it carries the light focus colour. */
+.ipad{background:var(--bezel);border-radius:var(--r-xl);padding:22px;box-shadow:0 40px 60px -40px color-mix(in srgb,var(--shade) 70%,transparent)}
+.scr{--focus:var(--focusLight);background:var(--screen);color:var(--deviceInk);border-radius:var(--r-l);padding:clamp(16px,2.4vw,28px);display:grid;gap:16px}
+.st{display:flex;align-items:baseline;gap:2px 12px;flex-wrap:wrap;font-size:15px;color:var(--deviceMuted)}
+.st span:last-child{margin-left:auto}
+.st b{color:var(--deviceInk);font-size:17px}
+.pic{background:var(--picture);border-radius:var(--r-m);display:grid;place-items:center;padding:12px}
+.pic svg{width:min(260px,70%);height:auto}
+.q{font:700 clamp(24px,2.6vw,32px)/1.15 var(--body);text-align:center}
+.cue{min-height:1.6em;text-align:center;font-size:20px;color:var(--signGreen);font-weight:700}
+.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ab button,.sc button{min-height:58px;padding:0 6px;border-radius:var(--r-m);font:700 clamp(15px,4.2vw,18px)/1.1 var(--body);cursor:pointer;border:2px solid var(--deviceInk);background:var(--white);color:var(--deviceInk);transition:background-color .15s var(--ease),transform .1s var(--ease)}
+:is(.ab,.sc) button:hover{background:color-mix(in srgb,var(--deviceInk) 10%,var(--white))}
+.ab button:first-child{background:var(--deviceInk);color:var(--white)}
+.ab button:first-child:hover{background:color-mix(in srgb,var(--deviceInk) 82%,var(--white))}
+.sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:6px}
+.sc p{grid-column:1/-1;margin:0;max-width:none;font-size:14px;color:var(--deviceMuted);text-align:center}
+.sc button{min-height:50px;font-size:clamp(13px,3.6vw,16px)}
+.sc button[aria-pressed="true"],.sc button[aria-pressed="true"]:hover{background:var(--signGreen);border-color:var(--signGreen);color:var(--white)}
+.notes h3{margin:26px 0 6px}
+.intro p,.notes p{margin-bottom:0}
+
+/* Conversation */
+.tx{font-size:19px}
+.tx figcaption{margin-bottom:8px;font-size:15px;color:var(--time)}
+.tl{display:grid;grid-template-columns:3.6em 5.4em minmax(0,1fr);gap:12px;padding:10px 0;align-items:baseline}
+.tl time{color:var(--time)}
+.tl .who{font-weight:700;font-size:16px;color:var(--speaker)}
+.tl.pt .who{color:var(--patient)}
+.gap{padding:12px 0;color:var(--time);font-size:16px;display:flex;align-items:center;gap:12px}
+.gap i{flex:1;height:6px;border-radius:var(--r-s);background:repeating-linear-gradient(90deg,var(--divider) 0 8px,transparent 8px 14px)}
+
+/* Founder's letter. Set in the headline face, so it reads as a person and not as product copy. */
+.letter{font:400 clamp(20px,1.75vw,23px)/1.5 var(--display)}
+.letter p{max-width:34em}
+.sig{display:grid;gap:2px;margin:28px 0 0;font:700 18px/1.3 var(--body)}
+.sig .small{font-weight:400}
+
+/* Hospital journey. A real sequence, so it is a numbered list. */
+.path{list-style:none;margin:0;padding:0;counter-reset:step;display:grid;gap:20px}
+.path li{counter-increment:step;display:grid;grid-template-columns:1.8em minmax(0,1fr);column-gap:10px}
+.path li::before{content:counter(step);grid-row:span 2;font-weight:700;font-size:20px;line-height:1.25;color:var(--mut)}
+.path b{font-size:20px;line-height:1.25}
+.path span{font-size:17px;color:var(--mut)}
+.path li:last-child::before,.path li:last-child b{color:var(--green)}
+#hospital .small{margin-top:26px}
+#hospital .src{margin-top:-6px}
+
+/* Pilot form. The fields stay light in both themes. */
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 label{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
-input,select,textarea{width:100%;font:18px/1.4 "Atkinson Hyperlegible",sans-serif;padding:12px 14px;border:2px solid #13201c;border-radius:10px;background:#fff;color:#13201c;min-height:52px}
+input,select,textarea{--focus:var(--focusLight);width:100%;font:18px/1.4 var(--body);padding:12px 14px;border:2px solid var(--deviceInk);border-radius:var(--r-m);background:var(--white);color:var(--deviceInk);color-scheme:light;min-height:52px}
 textarea{min-height:110px;resize:vertical}
+[aria-invalid="true"]{border-color:var(--visit);border-width:3px;padding:11px 13px}
 .full{grid-column:1/-1}
+.send{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .ok{font-weight:700;min-height:1.6em}
-footer ol{padding-left:1.2em;font-size:15px;color:var(--mut);max-width:90ch}
-footer li{margin-bottom:6px}
-@media(min-width:961px){.sign .d{display:none}}
-@media(max-width:960px){.hero,.split,.split.rev{grid-template-columns:minmax(0,1fr)}.signs{grid-template-columns:minmax(0,1fr);gap:8px}.under{display:none}.sign{min-height:0;display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:2px 12px;align-items:start}.sign .ar{grid-row:span 2;transform:rotate(90deg)}.sign .d{font-size:16px}.links a.hide{display:none}}
-@media(max-width:700px){.facts,.fast{grid-template-columns:minmax(0,1fr)}.fast{grid-template-columns:repeat(2,minmax(0,1fr))}form{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;width:100%;justify-content:space-between}.row{grid-template-columns:minmax(0,1fr);gap:0}.memo{position:relative;right:auto;bottom:auto;width:auto;margin-top:14px;transform:rotate(-1.5deg)}.spacer{display:none}.tl{grid-template-columns:3em minmax(0,1fr)}.tl span:last-child{grid-column:2}}
-@media(max-width:600px){.grid{grid-template-columns:28px repeat(6,minmax(0,1fr));gap:3px}.dh{font-size:11px}.dh b{font-size:13px}.blk{left:1px;right:1px}.blk.slp{font-size:0;padding:0}.hours span{font-size:11px}.ipad{padding:12px;border-radius:24px}.sp{width:64px}table{font-size:14px}th,td{padding:8px 4px}}
+form .small{margin:0}
+
+/* Footer */
+footer.band{padding-block:48px}
+footer .small{margin-top:14px}
+footer h3{font-size:16px;margin:26px 0 8px}
+.refs{list-style:none;margin:0;padding:0;max-width:92ch;font-size:15px;color:var(--mut)}
+.refs li{margin-bottom:8px}
+
+/* Narrower screens */
+@media(max-width:1120px){.links{gap:12px}.jump{font-size:14px}}
+@media(max-width:1000px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){
+.opening,.split{grid-template-columns:minmax(0,1fr);gap:36px}
+.opening{max-width:680px}
+h1+.lede{max-width:none}
+.matrix i{height:26px}
+.jump{display:none}
+#top{padding-block:30px}
+#evidence .split{gap:26px}
+.notes h3:first-child{margin-top:0}
+}
+@media(max-width:700px){
+.band,nav{padding-inline:16px}
+nav .wrap{gap:6px;justify-content:space-between}
+.links{margin-left:0;gap:8px}
+.brand{font-size:17px;gap:5px}.brand svg{width:22px}
+.lang button{padding:0 9px}
+.links .btn{font-size:14px;padding:0 11px;min-height:40px}
+#top,#room{padding-block:36px}
+h1{font-size:clamp(34px,9vw,44px)}
+h1+.lede{margin:16px 0;font-size:18px}
+.opening{gap:14px}
+.chartHead{margin-bottom:14px}.chartHead strong{font-size:26px}.chartHead span,.key{font-size:13px}
+.matrix{gap:3px;font-size:12px;grid-template-columns:3.5em repeat(24,1fr)}.matrix small{font-size:12px}.matrix i{height:22px}.week .matrix i{height:28px}
+.key{margin-top:14px;gap:7px}
+form{grid-template-columns:minmax(0,1fr)}
+.seg button{padding-inline:10px}
+.tally{font-size:19px}.tally b{font-size:26px}
+.sheet{padding:12px}.sug{--bleed:12px}.sp{width:42px}
+table{font-size:14px}th,td{padding-block:8px;padding-inline:4px}.sheet :is(th,td):last-child{padding-left:8px}
+.ipad{padding:12px;border-radius:24px}
+.tl{grid-template-columns:3em minmax(0,1fr)}.tl span:last-child{grid-column:2}
+}
+@media(max-width:600px){.pillars{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){
+.roomfig figcaption{display:block;min-height:6.4em}
+.ctrl{justify-content:center;margin:4px 0 0}
+.roomfig [data-time].current{min-height:4.4em}
+}
+@media(max-width:460px){nav .brand{max-width:104px}nav .brand svg{flex:none}.chartHead span{max-width:55%;text-align:right}}
+@media(max-width:380px){
+/* Smallest phones: the brand keeps its mark, and its name stays available to screen readers. */
+nav .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ctas .btn{font-size:16px;padding:0 14px}
+.ab{grid-template-columns:minmax(0,1fr)}
+/* Scoring buttons take the width their words need, so the longest label keeps the same breathing room. */
+.ipad{padding:8px}.scr{padding:12px}.sc{grid-template-columns:repeat(3,auto);gap:6px}
+table{font-size:13px}th{font-size:12px}th,td{padding-inline:3px}.sp{width:28px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<nav aria-label="Main">
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<nav data-label="aria0" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Kelmara Health home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11c3-4 7-4 10 0s7 4 10 0" fill="none" stroke="var(--green)" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="22" r="5" fill="var(--ink)"/></svg>Kelmara Health</a>
+    <a class="brand" href="#top" data-label="aria1" aria-label="Kelmara Health home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11c3-4 7-4 10 0s7 4 10 0" fill="none" stroke="var(--green)" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="22" r="5" fill="var(--ink)"/></svg><span>Kelmara Health</span></a>
     <div class="links">
-      <a class="hide" href="#see" data-t="n1">See Vela</a>
-      <a class="hide" href="#journey" data-t="n2">In the hospital</a>
-      <a class="hide" href="#therapists" data-t="n3">For therapists</a>
-      <a class="hide" href="#story" data-t="n4">Our story</a>
-      <div class="lang" role="group" aria-label="Language"><button type="button" id="l-en" aria-pressed="true">EN</button><button type="button" id="l-es" aria-pressed="false">ES</button></div>
+      <a class="jump" href="#therapists" data-t="n3">For therapists</a>
+      <a class="jump" href="#see" data-t="n1">See Vela</a>
+      <a class="jump" href="#story" data-t="n4">Our story</a>
+      <a class="jump" href="#hospital" data-t="n2">Hospital journey</a>
+      <div class="lang" role="group" data-label="aria2" aria-label="Language"><button type="button" id="l-en" aria-pressed="true" aria-label="English">EN</button><button type="button" id="l-es" aria-pressed="false" aria-label="Español">ES</button></div>
       <a class="btn solid sm" href="#pilot" data-t="n5">Request a pilot</a>
     </div>
   </div>
 </nav>
 
-<header class="band sea" id="top">
-  <div class="wrap hero">
+<main id="main">
+<section class="band dark" id="top">
+  <div class="wrap opening">
     <div>
-      <h1 data-t="h1">The speech practice partner that never leaves the bedside.</h1>
-      <p class="lede" data-t="lede"><b>Vela</b> helps people with aphasia after a stroke practice speaking between therapy visits, in English or Spanish. The speech therapist sets the plan, Vela adapts it every session, and the family sees what is changing.</p>
-      <div class="ctas"><a class="btn solid" href="#pilot" data-t="c1">Request a hospital pilot</a><a class="btn" href="#see" data-t="c2">See it work</a></div>
+      <h1 data-t="title">A practice companion that keeps patients and their families calm, up to date and working toward getting better, between every visit.</h1>
+      <p class="lede" data-t="lede">After a stroke, speech therapy takes an hour or two a week. The rest of the week happens at home without you. <b>Vela</b> guides the practice you set, in English or Spanish, and shows you what happened.</p>
+      <div class="ctas"><a class="btn solid" href="#pilot" data-t="n5">Request a pilot</a><a class="btn" href="#see" data-t="c2">See it work</a></div>
     </div>
-    <figure style="margin:0">
-      <div class="board" role="img" aria-label="Hospital room whiteboard listing the nurse, one speech therapy visit and five Vela practice times">
-        <div class="surface">
-          <span class="bhead" data-t="b0">Room 412 · Welcome</span>
-          <div class="row"><span class="lbl" data-t="b1">Today is</span><span class="hand hk" data-t="b1v">Thursday · Day 4</span></div>
-          <div class="row"><span class="lbl" data-t="b2">Your nurse</span><span class="hand hb" data-t="b2v">Maria (ext. 4120)</span></div>
-          <div class="row"><span class="lbl" data-t="b3">Speech therapy</span><span class="hand hk"><span class="circle">10:00</span> <span data-t="b3v">first visit</span></span></div>
-          <div class="row"><span class="lbl">Vela</span><span class="hand hg">9:00 · 11:30 · 2:00 · 4:30 · 7:00</span></div>
-          <div class="row"><span class="lbl" data-t="b5">Today's goal</span><span class="hand hk" data-t="b5v">Order lunch myself</span></div>
-          <div class="spacer"></div>
-          <div class="memo" data-t="memo">Mom, Ana comes at 6. ¡Tú puedes!</div>
-        </div>
-        <div class="tray" aria-hidden="true"><span class="mk"></span><span class="mk g"></span></div>
-      </div>
-      <figcaption class="small" style="margin-top:18px" data-t="bcap">A room whiteboard on day four. The therapist comes once; Vela is on the schedule all day.</figcaption>
+    <figure class="roomfig">
+<svg class="scene" id="scene" viewBox="0 0 720 550" data-phase="monday" role="img" data-label="aria3" aria-label="A patient at the kitchen table uses Vela from Monday’s practice plan through Sunday’s weekly summary.">
+<defs>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#70d3b3" stop-opacity="0.420"/><stop offset="0.19" stop-color="#70d3b3" stop-opacity="0.310"/><stop offset="0.34" stop-color="#70d3b3" stop-opacity="0.227"/><stop offset="0.47" stop-color="#70d3b3" stop-opacity="0.160"/><stop offset="0.565" stop-color="#70d3b3" stop-opacity="0.117"/><stop offset="0.65" stop-color="#70d3b3" stop-opacity="0.081"/><stop offset="0.73" stop-color="#70d3b3" stop-opacity="0.053"/><stop offset="0.802" stop-color="#70d3b3" stop-opacity="0.032"/><stop offset="0.861" stop-color="#70d3b3" stop-opacity="0.018"/><stop offset="0.91" stop-color="#70d3b3" stop-opacity="0.009"/><stop offset="0.952" stop-color="#70d3b3" stop-opacity="0.003"/><stop offset="0.982" stop-color="#70d3b3" stop-opacity="0.001"/><stop offset="1" stop-color="#70d3b3" stop-opacity="0.000"/></radialGradient>
+<radialGradient id="sunlight"><stop offset="0" stop-color="#ffedd4" stop-opacity="1.000"/><stop offset="0.19" stop-color="#ffedd4" stop-opacity="0.738"/><stop offset="0.34" stop-color="#ffedd4" stop-opacity="0.541"/><stop offset="0.47" stop-color="#ffedd4" stop-opacity="0.382"/><stop offset="0.565" stop-color="#ffedd4" stop-opacity="0.278"/><stop offset="0.65" stop-color="#ffedd4" stop-opacity="0.194"/><stop offset="0.73" stop-color="#ffedd4" stop-opacity="0.126"/><stop offset="0.802" stop-color="#ffedd4" stop-opacity="0.075"/><stop offset="0.861" stop-color="#ffedd4" stop-opacity="0.042"/><stop offset="0.91" stop-color="#ffedd4" stop-opacity="0.021"/><stop offset="0.952" stop-color="#ffedd4" stop-opacity="0.008"/><stop offset="0.982" stop-color="#ffedd4" stop-opacity="0.002"/><stop offset="1" stop-color="#ffedd4" stop-opacity="0.000"/></radialGradient>
+<clipPath id="pane"><rect x="46" y="64" width="168" height="192"/></clipPath>
+</defs>
+<rect width="720" height="362" fill="#13221d"/>
+<rect y="362" width="720" height="188" fill="#0b1411"/>
+<path d="M0 362h720" stroke="#233730" stroke-width="2"/>
+<path class="beam" d="M52 366h172l20 184H52z"/>
+<rect class="sky" x="44" y="62" width="172" height="196" rx="3" fill="#111b26" stroke="#2a4038" stroke-width="3"/>
+<g clip-path="url(#pane)">
+<g class="sun"><circle r="64" fill="url(#sunlight)"/><circle r="16" fill="#fffbf5"/></g>
+<circle class="luna" cx="172" cy="104" r="13" fill="#d6e6e0" opacity=".85"/>
+<path d="M42 196Q90 147 154 192T222 176V260H42" fill="#34584c"/><path d="M42 204Q74 186 120 222T222 193V260H42" fill="#213e34"/>
+</g>
+<path d="M130 62v196M44 160h172" stroke="#2a4038" stroke-width="3"/>
+<g transform="translate(300 92) scale(1.55) translate(-300 -92)"><circle cx="300" cy="92" r="27" fill="#182a24" stroke="#375047" stroke-width="3"/>
+<g stroke="#4d6a5f" stroke-width="2"><path d="M300 69v5M300 110v5M277 92h5M318 92h5"/></g>
+<path class="hr" d="M300 92v-13" stroke="#c9dad3" stroke-width="3.4" stroke-linecap="round"/>
+<path class="mn" d="M300 92v-20" stroke="#c9dad3" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="300" cy="92" r="2.6" fill="#c9dad3"/>
+</g><path d="M32 259H224" stroke="#53776a" stroke-width="10"/>
+<!-- Kitchen lamp and wall calendar -->
+<path d="M627 0V82" stroke="#617d73" stroke-width="4"/>
+<circle class="lamp" cx="627" cy="130" r="145" fill="url(#sunlight)"/>
+<ellipse cx="627" cy="112" rx="29" ry="9" fill="#fbd7a3"/>
+<path d="M579 111Q589 67 619 67V57H635V67Q668 70 675 111Z" fill="#477364"/>
+<rect x="377" y="49" width="186" height="86" rx="9" fill="#d9ece5"/>
+<path d="M377 68V57Q377 49 386 49H554Q563 49 563 58V68" fill="#468973"/>
+<path d="M406 42v15m126-15v15" stroke="#98b9ad" stroke-width="7" stroke-linecap="round"/>
+<!-- Chair and seated reader -->
+<rect x="145" y="223" width="150" height="139" rx="29" fill="#253e35" stroke="#447061" stroke-width="5"/>
+<g class="person">
+<path d="M205 342L209 274Q211 235 249 228Q307 220 324 273L341 340" fill="#448771"/>
+<path d="M245 203L245 235Q261 258 282 240L279 216" fill="#b07c5d"/>
+<path d="M236 190Q218 144 267 143Q305 140 303 181L312 196L302 199Q301 229 280 226Q250 222 236 190" fill="#d7a080"/>
+<path d="M243 210Q212 195 221 158Q230 125 273 132Q299 133 307 157Q282 166 264 156L255 186Q237 173 242 195Z" fill="#bdd3ca"/>
+<circle cx="291" cy="182" r="3" fill="#192d26"/>
+<path d="M254 177L280 180M279 176H302L300 188Q284 194 279 176M300 207Q293 209 289 205" fill="none" stroke="#48382f" stroke-width="2.6"/>
+<path d="M230 258Q247 243 260 270L275 309L323 317L320 342H251Q232 341 229 318Z" fill="#2e6957"/>
+</g>
+<path d="M67 309H633L720 386H0Z" fill="#705545"/>
+<path d="M0 386H720V402H0Z" fill="#4b3b31"/>
+<path d="M309 318L366 313Q387 303 403 319L397 329L314 340Z" fill="#d7a080"/>
+<!-- Worksheet, pencil and mug -->
+<path d="M141 316L252 344L191 379L74 351Z" fill="#ecddca"/>
+<path d="M148 329l58 15m-72-8 58 15m-71-8 58 15" stroke="#89a097" stroke-width="4"/>
+<path d="M225 368l80-18" stroke="#e6b468" stroke-width="6" stroke-linecap="round"/>
+<path d="M612 308q37-3 23 19q-7 9-23 6" fill="none" stroke="#87bba8" stroke-width="7"/>
+<rect x="564" y="297" width="55" height="50" rx="10" fill="#87bba8"/>
+<ellipse cx="591" cy="299" rx="26" ry="6" fill="#483429" stroke="#aad0c2" stroke-width="4"/>
+<rect class="ambient" width="720" height="550" fill="#c2d9d0"/>
+<ellipse class="glowc" cx="454" cy="260" rx="268" ry="216" fill="url(#glow)"/>
+<path d="M454 295V345M393 346H515" stroke="#152821" stroke-width="13" stroke-linecap="round"/>
+<rect x="368" y="201" width="170" height="118" rx="12" fill="#071611" stroke="#5a8374" stroke-width="3"/>
+<g class="cards">
+<defs><g id="detail">
+<rect x="377" y="210" width="152" height="100" rx="6"/>
+<path d="M538 260H550Q557 260 557 270V383" fill="none" stroke="#bcefdc" stroke-width="4"/>
+<circle cx="538" cy="260" r="5" fill="#d7f7ea"/>
+<rect x="16" y="382" width="688" height="155" rx="17"/>
+</g></defs>
+<g data-card="monday" class="current">
+<text x="470" y="114" font-size="33" font-weight="700" text-anchor="middle" data-fit="158" data-t="day0">Monday</text>
+<use href="#detail" fill="#eef8f4"/><g><path d="M399 258l13 13 21-28M446 251h57m-57 18h41" stroke="#62b69a" stroke-width="7" stroke-linecap="round" fill="none"/><text x="46" y="422" class="label" data-t="monday0">From your therapist</text>
+<text x="46" y="468" font-size="36" font-weight="700" data-fit="628" data-t="monday1">Naming practice, 10 minutes</text>
+<text x="46" y="511" font-size="30" data-fit="628" data-t="monday2">Twice a day this week</text>
+</g></g>
+<g data-card="wednesday">
+<text x="470" y="114" font-size="33" font-weight="700" text-anchor="middle" data-fit="158" data-t="day1">Wednesday</text>
+<use href="#detail" fill="#eef8f4"/>
+<g transform="translate(-37 76)"><g class="wave" id="roomWave" stroke="#18614d" stroke-width="6" stroke-linecap="round">
+<path d="M458 178v12"/><path d="M474 168v32"/><path d="M490 161v46"/><path d="M506 171v26"/><path d="M522 178v12"/>
+</g></g>
+<text class="label" x="46" y="426" data-t="roomPractice">Speech practice</text>
+<g class="w1"><text x="667" y="426" text-anchor="end" data-t="roomProgress">3 of 5</text><text x="46" y="507" font-size="68" font-weight="700" data-t="roomWord">Cup</text></g>
+<g class="w2"><text x="667" y="426" text-anchor="end" data-t="roomProgress2">4 of 5</text><text x="46" y="507" font-size="68" font-weight="700" data-t="roomWord2">Water</text></g>
+<g class="w3"><text x="667" y="426" text-anchor="end" data-t="roomProgress3">5 of 5</text><text x="46" y="507" font-size="68" font-weight="700" data-t="roomWord3">Spoon</text></g>
+<use href="#roomWave" transform="translate(85 300)"/>
+</g>
+<g data-card="friday">
+<text x="470" y="114" font-size="33" font-weight="700" text-anchor="middle" data-fit="158" data-t="day2">Friday</text>
+<use href="#detail" fill="#eef8f4"/><g><path d="M399 258l13 13 21-28M446 251h57m-57 18h41" stroke="#62b69a" stroke-width="7" stroke-linecap="round" fill="none"/><text x="46" y="422" class="label" data-t="friday0">For the family</text>
+<text x="46" y="468" font-size="36" font-weight="700" data-fit="628" data-t="friday1">Wait before you help.</text>
+<text x="46" y="511" font-size="30" data-fit="628" data-t="friday2">Give ten seconds. Then offer the first sound.</text>
+</g></g>
+<g data-card="night" class="night">
+<text x="470" y="114" font-size="33" font-weight="700" text-anchor="middle" data-fit="158" data-t="day3">Sunday</text>
+<use href="#detail" fill="#163e32" stroke="#488470" stroke-width="2"/><g fill="#effff8"><path d="M399 258l13 13 21-28M446 251h57m-57 18h41" stroke="#62b69a" stroke-width="7" stroke-linecap="round" fill="none"/><text x="46" y="422" class="label" data-t="night0">This week</text>
+<text x="46" y="468" font-size="36" font-weight="700" data-fit="628" data-t="night1">12 of 14 sessions done.</text>
+<text x="46" y="511" font-size="30" data-fit="628" data-t="night2">Your therapist has the summary.</text>
+</g></g>
+</g></svg>
+      <figcaption>
+        <span data-time="monday" class="current" data-t="caption0">Monday, 2 pm. Home from the clinic. The next appointment is Thursday.</span>
+        <span data-time="wednesday" data-t="caption1">Wednesday, 9 am. No one at home is sure they’re doing the worksheet right.</span>
+        <span data-time="friday" data-t="caption2">Friday, 7 pm. The family wants to help and keeps finishing the sentences.</span>
+        <span data-time="night" data-t="caption3">Sunday, 9 pm. The appointment is tomorrow. What is there to show for the week?</span>
+        <span class="ctrl"><button type="button" class="pp" id="pp" aria-pressed="false" data-label="ariaPause" aria-label="Pause the scene"></button><span class="dots" role="group" data-label="aria4" aria-label="Weekday and time"><button type="button" data-label="aria5" aria-label="Monday, 2 pm"></button><button type="button" data-label="aria6" aria-label="Wednesday, 9 am"></button><button type="button" data-label="aria7" aria-label="Friday, 7 pm"></button><button type="button" data-label="aria8" aria-label="Sunday, 9 pm"></button></span></span>
+      </figcaption>
     </figure>
   </div>
-</header>
+</section>
 
-<section class="band" aria-labelledby="say">
-  <div class="wrap">
-    <p class="say" id="say"><span data-t="s1">Nurses come in for a few minutes.</span><span data-t="s2">Families fill the gap when they can.</span><span data-t="s3">Vela is at the bedside 24/7.</span></p>
-    <figure class="week" aria-labelledby="wkh">
-      <div class="wk-top">
-        <h3 id="wkh" data-t="wkh">One family's six days in the hospital, 8 am to 8 pm</h3>
-        <div class="seg" role="group" aria-label="Compare"><button type="button" id="m-usual" aria-pressed="false" data-t="m1">Usual care</button><button type="button" id="m-vela" aria-pressed="true" data-t="m2">With Vela</button></div>
-      </div>
-      <div class="grid" id="wk"></div>
-      <div class="wk-top" style="margin:14px 0 0">
-        <div class="legend">
-          <span><i style="background:var(--ink)"></i><span data-t="g1">Speech therapist</span></span>
-          <span><i style="background:var(--gold)"></i><span data-t="g2">Family guide</span></span>
-          <span><i style="background:var(--sky)"></i><span data-t="g3">"What happened," with a nurse</span></span>
-          <span><i style="background:var(--green)"></i><span data-t="g4">Practice the therapist set</span></span>
-        </div>
-        <div class="tally" id="tally" aria-live="polite"></div>
-      </div>
+<section class="band sea2" id="room">
+  <div class="wrap opening">
+    <div>
+      <h2 id="roomh" data-t="roomhOut">One week at home. Two speech therapy visits.</h2>
+      <p class="lede mut" id="rounds" data-t="roundsOut">Outpatient speech therapy is usually two visits a week. Your patient goes home with a worksheet, and days pass before you hear them speak again.</p>
+      <div class="seg" role="group" data-label="aria14" aria-label="Care setting"><button type="button" id="c-in" aria-pressed="false" data-t="careIn">Inpatient</button><button type="button" id="c-out" aria-pressed="true" data-t="careOut">Outpatient</button></div>
+    </div>
+    <figure>
+      <figcaption class="chartHead"><strong id="stayh" data-t="stayOut"><b>2</b> of 168 hours</strong><span data-t="unit">Each cell is one hour</span></figcaption>
+      <div class="matrix" id="stay" aria-hidden="true"></div>
+      <p class="key"><i></i><span id="appt" data-t="appointmentOut">Speech therapy: Monday and Thursday at 10 am. The other 166 hours pass without a therapist.</span></p>
     </figure>
-    <div class="facts">
-      <div><div class="big">180,000</div><p data-t="f1">Americans acquire aphasia each year, most often after a stroke.</p><p class="src"><a href="https://www.nidcd.nih.gov/health/aphasia">NIDCD, National Institutes of Health</a></p></div>
-      <div><div class="big" data-t="f2b">40 sec</div><p data-t="f2">Someone in the United States has a stroke every 40 seconds.</p><p class="src"><a href="https://www.cdc.gov/stroke/data-research/facts-stats/index.html">CDC, Stroke Facts</a></p></div>
-      <div><div class="big">60–90 min</div><p data-t="f3">A week is what services typically give in the first three months. Prescribed home practice went with greater language gains.</p><p class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8884127">RELEASE Collaborators, Stroke, 2022</a></p></div>
+  </div>
+</section>
+
+<section class="band sea2" id="evidence">
+  <div class="wrap">
+    <h2 data-t="observed">An hour or two a week is not enough, right when practice matters most</h2>
+    <div class="split top">
+      <div>
+        <div class="big">60–90 min</div>
+        <p data-t="f3">a week is the average that clinical services report in the first three months after aphasia begins.</p>
+      </div>
+      <div>
+        <p class="finding" data-t="f4">An analysis of 959 people with aphasia in 25 trials associated the greatest language recovery with frequent therapy, three to five or more days a week, with prescribed home practice, at a greater intensity and duration than usual clinical services report.</p>
+        <p class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8884127" data-t="releaseSource">Both figures: RELEASE Collaborators, Stroke, 2022</a></p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band sea2" id="see" aria-labelledby="see-h">
+<section class="band" id="approach" aria-labelledby="ap-h">
+  <div class="wrap">
+    <h2 id="ap-h" data-t="aph">Vela has four jobs</h2>
+    <p class="lede" data-t="aplede">You set the plan in the clinic. At home, Vela guides each exercise, shows the family when to help and keeps a record for your next visit.</p>
+    <div class="pillars">
+      <article class="pillar">
+        <h3 data-t="ap1n">Rehabilitate</h3>
+        <p class="when" data-t="ap1w">At home, every day</p>
+        <p class="why" data-t="ap1l">Daily practice on the plan you set.</p>
+        <ul><li data-t="ap1i1">Short sessions, as often as you prescribe.</li><li data-t="ap1i2">Vela suggests when to move up a level. You approve it.</li></ul>
+      </article>
+      <article class="pillar">
+        <h3 data-t="ap2n">Educate</h3>
+        <p class="when" data-t="ap2w">From the first week</p>
+        <p class="why" data-t="ap2l">The family learns how to help.</p>
+        <ul><li data-t="ap2i1">A family guide explains aphasia with picture cards that Vela reads aloud.</li><li data-t="ap2i2">It shows how to give a cue without answering for the patient.</li><li data-t="ap2i3">In English or Spanish.</li></ul>
+      </article>
+      <article class="pillar">
+        <h3 data-t="ap3n">Inform</h3>
+        <p class="when" data-t="ap3w">Before every visit</p>
+        <p class="why" data-t="ap3l">You know what happened before the patient walks in.</p>
+        <ul><li data-t="ap3i1">One page shows the week, skill by skill.</li><li data-t="ap3i2">A CSV lists every attempt and which cue worked.</li><li data-t="ap3i3">The family sees the same progress.</li></ul>
+      </article>
+      <article class="pillar">
+        <h3 data-t="ap4n">Post-care</h3>
+        <p class="when" data-t="ap4w">After discharge from therapy</p>
+        <p class="why" data-t="ap4l">Practice continues when the visits end.</p>
+        <ul><li data-t="ap4i1">The patient keeps the plan and the practice history.</li><li data-t="ap4i2">A summary is ready if therapy resumes.</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sea2" id="week" aria-labelledby="wk-h">
+  <div class="wrap">
+    <h2 id="wk-h" data-t="turn">The same week with Vela</h2>
+    <p class="lede" data-t="plan">At Monday’s visit, you set ten minutes of naming practice twice a day. In this example, your patient completes 12 of the 14 sessions and the family opens the guide on Monday and Friday.</p>
+    <figure class="week">
+      <div class="wk-top">
+        <p class="small" data-t="wkh">Sample week. A colored cell is an hour with a visit, a practice session or the family guide.</p>
+        <div class="seg" role="group" data-label="aria9" aria-label="Compare"><button type="button" id="m-usual" aria-pressed="false" data-t="m1">Usual care</button><button type="button" id="m-vela" aria-pressed="true" data-t="m2">With Vela</button></div>
+      </div>
+      <div class="matrix" id="wk"></div>
+      <div class="legend">
+        <span><i class="slp"></i><span data-t="g1">Therapy visit</span></span>
+        <span><i class="fam"></i><span data-t="g2">Family guide</span></span>
+        <span><i class="prac"></i><span data-t="g4">Practice session</span></span>
+      </div>
+      <p class="tally" id="tally" aria-live="polite"></p>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="therapists" aria-labelledby="th-h">
+  <div class="wrap split flip">
+    <div>
+      <h2 id="th-h" data-t="th-h">You stay in charge</h2>
+      <p class="lede" data-t="th-p">You set the plan and the starting level. Vela suggests when a level should change. Nothing in the plan changes until you approve it.</p>
+      <p data-t="th-p2">Each week you get a one-page summary and a CSV of every attempt before the next visit. Patient data is never sold or used for advertising.</p>
+    </div>
+    <div class="sheet" role="group" data-label="aria10" aria-label="Sample weekly summary">
+      <header><b data-t="r0">Weekly summary</b><span class="small" data-t="r0s">Sample data · Dec 1–7</span></header>
+      <table>
+        <thead><tr><th data-t="rh1">Skill</th><th class="n" data-t="rh2">Level</th><th class="n" data-t="rh3">No cue</th><th class="n" data-t="rh4">Cued</th><th data-t="rh5">7 days</th></tr></thead>
+        <tbody id="rep"></tbody>
+      </table>
+      <p class="defs" data-t="rdef">Share of attempts answered correctly with no cue, and after a cue. 12 of 14 sessions completed.</p>
+      <div class="sug"><span id="r9" data-t="r9">Suggested: naming from level 3 to 4</span><span class="acts"><button class="btn solid sm" type="button" id="ap" data-t="ra">Approve</button><button class="btn sm" type="button" id="kp" data-t="rk">Keep at 3</button></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="see" aria-labelledby="see-h">
   <div class="wrap split">
+    <div class="intro">
+      <h2 id="see-h" data-t="see-h">Try a naming exercise</h2>
+      <p class="mut" data-t="see-p">This is a simplified sample of one item. Tap the buttons on the tablet. Switch the page to Spanish and the exercise switches with it.</p>
+    </div>
     <div class="ipad">
-      <div class="scr" aria-label="Sample naming exercise">
-        <div class="st"><span><b data-t="i1">Finding words</b> · <span data-t="i2">Naming, level 3</span></span><span class="pill" id="ilang">EN</span></div>
+      <div class="scr" role="group" data-label="aria11" aria-label="Sample naming exercise">
+        <div class="st"><b data-t="i1">Finding words</b><span data-t="i2">Naming, level 3</span><span data-t="exerciseLang">English</span></div>
         <div class="pic"><svg viewBox="0 0 260 190" aria-hidden="true">
           <ellipse cx="128" cy="172" rx="96" ry="12" fill="#cfe2da"/>
           <path d="M70 64h112l-10 96a14 14 0 0 1-14 12H94a14 14 0 0 1-14-12z" fill="#0f5b47"/>
           <path d="M70 64h112l-2 18H72z" fill="#0b4636"/>
           <path d="M182 84c26 0 34 12 34 26s-12 30-40 30" fill="none" stroke="#0f5b47" stroke-width="12" stroke-linecap="round"/>
           <ellipse cx="126" cy="64" rx="56" ry="9" fill="#5b3a26"/>
-          <path d="M84 100v46" stroke="#3f8f75" stroke-width="7" stroke-linecap="round"/>
+          <path d="M84 100v46" stroke="#3e8f76" stroke-width="7" stroke-linecap="round"/>
           <path d="M108 46c-10-12 8-18-2-32M130 44c-10-12 8-18-2-32M152 46c-10-12 8-18-2-32" fill="none" stroke="#9fb7ae" stroke-width="5" stroke-linecap="round"/>
         </svg></div>
         <div class="q" data-t="i3">What is this?</div>
         <div class="cue" id="cue" aria-live="polite"></div>
         <div class="ab"><button type="button" id="hear" data-t="i4">Hear it again</button><button type="button" id="first" data-t="i5">First sound</button></div>
-        <div class="sc" role="group" aria-label="Family scoring"><p data-t="i6">Family scores the answer</p><button type="button" data-s="1" data-t="i7">Got it</button><button type="button" data-s="2" data-t="i8">With a cue</button><button type="button" data-s="3" data-t="i9">Not yet</button></div>
+        <div class="sc" role="group" data-label="aria12" aria-label="Family scoring"><p data-t="i6">The family scores the answer</p><button type="button" data-s="1" aria-pressed="false" data-t="i7">Got it</button><button type="button" data-s="2" aria-pressed="false" data-t="i8">With a cue</button><button type="button" data-s="3" aria-pressed="false" data-t="i9">Not yet</button></div>
       </div>
     </div>
     <div class="notes">
-      <h2 id="see-h" data-t="see-h">Try it. This is a real exercise.</h2>
-      <p class="mut" style="margin-top:14px" data-t="see-p">Tap the buttons on the tablet. Switch the page to Spanish and the same exercise follows.</p>
-      <h3 data-t="k1h">It waits first</h3><p data-t="k1p">Silence comes before any hint. Most words arrive if nobody rushes them.</p>
+      <h3 data-t="k1h">It waits first</h3><p data-t="k1p">Silence comes before any hint. The patient has time to answer.</p>
       <h3 data-t="k2h">Cues fade as words return</h3><p data-t="k2p">First sound, then finishing a phrase, then saying it together. Vela notes which cue worked.</p>
-      <h3 data-t="k3h">The level moves on its own</h3><p data-t="k3p">Each skill sits at a level from 1 to 5. Vela aims for about 70 to 80% correct: hard enough to help, easy enough to keep going.</p>
+      <h3 data-t="k3h">The family scores each answer</h3><p data-t="k3p">Got it, with a cue, or not yet. A word marked “not yet” comes back sooner.</p>
     </div>
   </div>
 </section>
 
-<section class="band dark" aria-labelledby="c-h">
-  <div class="wrap split rev">
+<section class="band dark" id="talk" aria-labelledby="c-h">
+  <div class="wrap split">
     <div>
-      <h2 id="c-h" data-t="c-h">Conversation at the patient's pace</h2>
-      <p style="margin-top:18px;color:#b9cbc4" data-t="c-p">Role-play is where words get used for real: ordering lunch, calling the doctor, talking about the game. Vela never fills a pause and never finishes a sentence. A large "I'm done" button ends any conversation at once.</p>
+      <h2 id="c-h" data-t="c-h">Conversation at the patient’s pace</h2>
+      <p class="mut" data-t="c-p">Role-play is where words get used for real: ordering lunch, calling the doctor, talking about the game. Vela never fills a pause and never finishes a sentence. A large “I’m done” button ends any conversation at once.</p>
     </div>
-    <div class="tx" aria-label="Sample conversation transcript">
-      <div class="tl"><time>0:00</time><span class="who">Vela</span><span data-t="t1">Let's order lunch. What would you like today?</span></div>
+    <figure class="tx">
+      <figcaption data-t="txcap">Sample exchange</figcaption>
+      <div class="tl"><time>0:00</time><span class="who">Vela</span><span data-t="t1">Let’s order lunch. What would you like today?</span></div>
       <div class="tl pt"><time>0:06</time><span class="who" data-t="tp">Patient</span><span data-t="t2">I want… the… the hot…</span></div>
       <div class="gap"><span data-t="t3">14 seconds. Vela waits.</span><i></i></div>
       <div class="tl"><time>0:21</time><span class="who">Vela</span><span data-t="t4">Take your time. It starts with /s/.</span></div>
-      <div class="tl pt"><time>0:27</time><span class="who" data-t="tp2">Patient</span><span data-t="t5">Soup! Soup, please.</span></div>
+      <div class="tl pt"><time>0:27</time><span class="who" data-t="tp">Patient</span><span data-t="t5">Soup! Soup, please.</span></div>
       <div class="tl"><time>0:29</time><span class="who">Vela</span><span data-t="t6">Soup. What kind of soup?</span></div>
-    </div>
+    </figure>
   </div>
 </section>
 
-<section class="band" id="journey" aria-labelledby="j-h">
-  <div class="wrap">
-    <h2 id="j-h" data-t="j-h">One tablet, from the ICU to home</h2>
-    <p class="lede mut" style="margin-top:14px" data-t="j-p">Clinicians make every decision. Vela does the patient, repeatable work in between.</p>
-    <div class="signs">
-      <div class="sign"><span class="ar">→</span><b data-t="j1">ICU</b><span class="d" data-t="j1d">The family gets a guide to stroke and aphasia: picture cards read aloud, large type, their language.</span></div>
-      <div class="sign"><span class="ar">→</span><b data-t="j2">Telemetry</b><span class="d" data-t="j2d">With a nurse, the patient hears what happened in short sentences, as many times as needed.</span></div>
-      <div class="sign"><span class="ar">→</span><b data-t="j3">Speech therapy</b><span class="d" data-t="j3d">The therapist runs a short starting check and confirms each skill's level.</span></div>
-      <div class="sign"><span class="ar">→</span><b data-t="j4">Practice</b><span class="d" data-t="j4d">Vela adjusts after every session. The therapist approves plan changes.</span></div>
-      <div class="sign"><span class="ar">⌂</span><b data-t="j5">Home</b><span class="d" data-t="j5d">The plan, the history and a weekly summary go home with the patient.</span></div>
-    </div>
-    <div class="under" aria-hidden="true"><p data-t="j1d"></p><p data-t="j2d"></p><p data-t="j3d"></p><p data-t="j4d"></p><p data-t="j5d"></p></div>
-  </div>
-</section>
-
-<section class="band sea2" id="therapists" aria-labelledby="th-h">
+<section class="band cream" id="story" aria-labelledby="st-h">
   <div class="wrap split">
-    <div class="sheet" aria-label="Sample weekly summary">
-      <header><b data-t="r0">Weekly summary</b><span class="small" data-t="r0s">Sample patient · Dec 1–7</span></header>
-      <div style="overflow-x:auto"><table>
-        <thead><tr><th data-t="rh1">Skill</th><th class="n" data-t="rh2">Level</th><th class="n" data-t="rh3">Correct</th><th class="n" data-t="rh4">Cued</th><th data-t="rh5">7 days</th></tr></thead>
-        <tbody id="rep"></tbody>
-      </table></div>
-      <div class="sug"><span id="r9" data-t="r9">Suggested: naming from level 3 to 4</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn solid sm" type="button" id="ap" data-t="ra">Approve</button><button class="btn sm" type="button" id="kp" data-t="rk">Keep at 3</button></span></div>
-    </div>
     <div>
-      <h2 id="th-h" data-t="th-h">The therapist stays in charge</h2>
-      <p class="lede" style="margin-top:18px" data-t="th-p">The therapist sets the starting point and approves every change to the plan. Each week they get a one-page summary and a CSV of every attempt, so the next visit starts with evidence, not guesses.</p>
-      <p data-t="th-p2">More practice between sessions, without adding visits to anyone's caseload. Patient data is never sold or used for advertising.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="story" aria-labelledby="st-h">
-  <div class="wrap split rev">
-    <div>
-      <h2 id="st-h" data-t="st-h">Kelmara started at a bedside</h2>
-      <p class="lede mut" style="margin-top:18px" data-t="st-n"><b>Vela</b> comes from the Spanish <i>velar</i>: to keep watch at someone's bedside through the night.</p>
+      <h2 id="st-h" data-t="st-h">Twelve hours a day at her bedside</h2>
+      <p class="lede mut" data-t="st-n"><b>Vela</b> comes from the Spanish <i>velar</i>: to keep watch at someone’s bedside through the night.</p>
     </div>
     <div class="letter">
       <p data-t="q1">When my mother had a stroke, the hardest part was language. In six days in the hospital she saw a speech therapist once.</p>
       <p data-t="q2">My family was with her twelve hours a day, running worksheets, role-plays and drills we made ourselves. I built an app to help, and it recorded every attempt so we could see what was changing.</p>
-      <p data-t="q3">Most patients don't have a family that can do that. Vela is for them.</p>
-      <div class="sig">Ruben</div>
-      <p class="small" style="margin:6px 0 0" data-t="q4">Founder, Kelmara Health</p>
+      <p data-t="q3">Most patients don’t have a family that can do that. Vela is for them.</p>
+      <p class="sig"><span>Ruben</span><span class="small" data-t="q4">Founder, Kelmara Health</span></p>
     </div>
+  </div>
+</section>
+
+<section class="band" id="hospital" aria-labelledby="j-h">
+  <div class="wrap split top">
+    <div>
+      <h2 id="j-h" data-t="j-h">The hospital journey</h2>
+      <p class="lede mut" data-t="j-p">This is where Vela is going next. Recovery starts days before the first clinic visit, in a hospital room where patients spend most hours alone. The same tablet could start there and arrive at your clinic with a history of what the patient practiced.</p>
+      <p class="small" data-t="j-e">Studies that observed stroke patients in hospital found them alone for more than half the day: a median of 53.7% in a review of observational studies, 60% in four English rehabilitation units, and more than 60% in acute stroke units.</p>
+      <p class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3182066" data-t="ref2">West and Bernhardt, 2012</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/34315309/" data-t="ref1">Chouliara et al., 2021</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/14988574/" data-t="ref0">Bernhardt et al., 2004</a></p>
+    </div>
+    <ol class="path">
+      <li><b data-t="j1">ICU</b><span data-t="j1d">The family gets a guide to stroke and aphasia: picture cards read aloud, in large type, in their language.</span></li>
+      <li><b data-t="j2">Telemetry</b><span data-t="j2d">With a nurse, the patient hears what happened in short sentences, as many times as needed.</span></li>
+      <li><b data-t="j3">Speech therapy</b><span data-t="j3d">The therapist runs a short starting check and confirms each skill’s level.</span></li>
+      <li><b data-t="j4">Practice</b><span data-t="j4d">Daily practice starts on the plan the therapist set.</span></li>
+      <li><b data-t="j5">Outpatient clinic</b><span data-t="j5d">The patient arrives with the plan, the practice history and the weekly summary.</span></li>
+    </ol>
   </div>
 </section>
 
 <section class="band sea" id="pilot" aria-labelledby="p-h">
-  <div class="wrap split rev">
+  <div class="wrap split">
     <div>
-      <h2 id="p-h" data-t="p-h">Bring Vela to your stroke unit</h2>
-      <p style="margin-top:18px" data-t="p-p">We're looking for one stroke center to pilot Vela with its speech therapy team, and for families who want early access at home.</p>
-      <h3 style="margin-top:34px" data-t="fs-h">Think it's a stroke? Call 911.</h3>
-      <div class="fast"><div><b>F</b><span data-t="fs1">Face drooping</span></div><div><b>A</b><span data-t="fs2">Arm weakness</span></div><div><b>S</b><span data-t="fs3">Speech difficulty</span></div><div><b>T</b><span data-t="fs4">Time to call 911</span></div></div>
-      <p class="src" style="margin-top:10px"><a href="https://www.stroke.org/en/about-stroke/stroke-symptoms">American Stroke Association</a></p>
+      <h2 id="p-h" data-t="p-h">Bring Vela to your clinic</h2>
+      <p class="lede" data-t="p-p">We’re looking for an outpatient speech therapy clinic to pilot Vela with patients and families between visits.</p>
     </div>
     <form id="f" novalidate>
       <div><label for="f-name" data-t="fl1">Name</label><input id="f-name" autocomplete="name"></div>
       <div><label for="f-email" data-t="fl2">Email</label><input id="f-email" type="email" autocomplete="email"></div>
-      <div class="full"><label for="f-role" data-t="fl3">I am</label><select id="f-role"><option data-t="o1">Part of a hospital or clinic</option><option data-t="o2">A speech therapist</option><option data-t="o3">A family member</option><option data-t="o4">Something else</option></select></div>
-      <div class="full"><label for="f-msg" data-t="fl4">Message (optional)</label><textarea id="f-msg"></textarea></div>
-      <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn solid" type="submit" data-t="fsub">Send</button><span class="ok" id="ok" role="status"></span></div>
-      <p class="full small" style="margin:0" data-t="fprev">Preview: this form isn't connected yet.</p>
+      <div class="full"><label for="f-role" data-t="fl3">I am</label><select id="f-role"><option data-t="o1">Part of a clinic team</option><option data-t="o2">A speech therapist</option><option data-t="o3">A family member</option><option data-t="o4">Something else</option></select></div>
+      <div class="full"><label for="f-msg" data-t="fl4">About your clinic (optional)</label><textarea id="f-msg"></textarea></div>
+      <div class="full send"><button class="btn solid" type="submit" data-t="n5">Request a pilot</button><span class="ok" id="ok" role="status"></span></div>
+      <p class="full small" data-t="fprev">Preview: this form isn’t connected yet.</p>
     </form>
   </div>
 </section>
+</main>
 
-<footer class="band" style="padding-block:48px">
+<footer class="band">
   <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11c3-4 7-4 10 0s7 4 10 0" fill="none" stroke="var(--green)" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="22" r="5" fill="var(--ink)"/></svg>Kelmara Health</a>
-    <p class="small" style="margin-top:14px" data-t="ft">Vela is a practice tool directed by clinicians. It supports speech therapy and does not replace it, makes no diagnosis, and is not for emergencies.</p>
-    <h3 style="font-size:18px;margin:22px 0 8px" data-t="ft-s">Sources</h3>
-    <ol>
-      <li><a href="https://www.nidcd.nih.gov/health/aphasia">National Institute on Deafness and Other Communication Disorders (NIH): Aphasia</a></li>
-      <li><a href="https://www.cdc.gov/stroke/data-research/facts-stats/index.html">Centers for Disease Control and Prevention: Stroke Facts</a></li>
-      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8884127">RELEASE Collaborators. Dosage, intensity, and frequency of language therapy for aphasia. Stroke, 2022;53(3)</a></li>
-      <li><a href="https://aphasia.org/faq-list/how-common-is-aphasia/">National Aphasia Association: How common is aphasia?</a></li>
-      <li><a href="https://www.stroke.org/en/about-stroke/stroke-symptoms">American Stroke Association: Stroke symptoms</a></li>
-    </ol>
-    <p class="small" style="margin-top:20px">© 2026 Kelmara Health</p>
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11c3-4 7-4 10 0s7 4 10 0" fill="none" stroke="var(--green)" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="22" r="5" fill="var(--ink)"/></svg><span>Kelmara Health</span></a>
+    <p class="small" data-t="ft">Vela is a practice tool directed by clinicians. It supports speech therapy and does not replace it, makes no diagnosis, and is not for emergencies. If you think someone is having a stroke, call 911.</p>
+    <p class="small"><a href="https://www.stroke.org/en/about-stroke/stroke-symptoms" data-t="asa">Stroke warning signs, American Stroke Association</a></p>
+    <h3 data-t="ft-s">Sources</h3>
+    <ul class="refs">
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8884127">RELEASE Collaborators. Dosage, intensity, and frequency of language therapy for aphasia: a systematic review–based, individual participant data network meta-analysis. Stroke. 2022;53(3):956–967.</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3182066">West T, Bernhardt J. Physical activity in hospitalised stroke patients. Stroke Research and Treatment. 2012;2012:813765.</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/34315309/">Chouliara N, Fisher R, Crosbie B, Guo B, Sprigg N, Walker M. How do patients spend their time in stroke rehabilitation units in England? The REVIHR study. Disability and Rehabilitation. 2021;43(16):2312–2319.</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/14988574/">Bernhardt J, Dewey H, Thrift A, Donnan G. Inactive and alone: physical activity within the first 14 days of acute stroke unit care. Stroke. 2004;35(4):1005–1009.</a></li>
+    </ul>
+    <p class="small">© 2026 Kelmara Health</p>
   </div>
 </footer>
 
+<div hidden id="translations">
+<span data-t="roomhIn">One week in rehab. One hour of speech therapy a day.</span>
+<span data-t="roundsIn">In inpatient rehab, speech therapy is about an hour a day. The other 23 hours pass in a hospital room, with no one trained to practice with.</span>
+<span data-t="stayIn"><b>7</b> of 168 hours</span>
+<span data-t="appointmentIn">Speech therapy: 10 am every day. The other 161 hours pass without a therapist.</span>
+<span data-t="usualTotal"><b>2</b> therapy visits. What happened at home isn’t recorded.</span>
+<span data-t="velaTotal"><b>2</b> therapy visits, plus <b>12</b> of 14 practice sessions: two more hours of guided practice.</span>
+<span data-t="hour0">12 am</span>
+<span data-t="hour6">6 am</span>
+<span data-t="hour12">12 pm</span>
+<span data-t="hour18">6 pm</span>
+<span data-t="weekday0">Mon</span>
+<span data-t="weekday1">Tue</span>
+<span data-t="weekday2">Wed</span>
+<span data-t="weekday3">Thu</span>
+<span data-t="weekday4">Fri</span>
+<span data-t="weekday5">Sat</span>
+<span data-t="weekday6">Sun</span>
+<span data-t="skill0">Naming</span>
+<span data-t="skill1">Comprehension</span>
+<span data-t="skill2">Repetition</span>
+<span data-t="skill3">Reading</span>
+<span data-t="skill4">Writing</span>
+<span data-t="first">It starts with /k/…</span>
+<span data-t="hear">Vela asks again: “What is this?”</span>
+<span data-t="score1">Logged: correct, no cue.</span>
+<span data-t="score2">Logged: correct with the first-sound cue.</span>
+<span data-t="score3">Logged. Vela will bring this word back sooner.</span>
+<span data-t="ap">Approved. Naming moves to level 4 next session.</span>
+<span data-t="kp">Kept at level 3. Vela will check again next week.</span>
+<span data-t="ok">Thanks. This preview doesn’t send yet, so nothing was submitted.</span>
+<span data-t="need">Please add your name and a valid email.</span>
+</div>
 <script>
 {
-const ES={n1:"Ver Vela",n2:"En el hospital",n3:"Para terapeutas",n4:"Nuestra historia",n5:"Solicitar un piloto",
-h1:"La compañera de práctica del habla que nunca se aparta de la cama.",
-lede:"<b>Vela</b> ayuda a personas con afasia después de un derrame cerebral a practicar el habla entre visitas de terapia, en inglés o en español. La terapeuta del habla define el plan, Vela lo ajusta en cada sesión y la familia ve lo que va cambiando.",
-c1:"Solicitar un piloto en su hospital",c2:"Verla en acción",
-b0:"Habitación 412 · Bienvenida",b1:"Hoy es",b1v:"jueves · día 4",b2:"Su enfermera",b2v:"María (ext. 4120)",b3:"Terapia del habla",b3v:"primera visita",b5:"Meta de hoy",b5v:"Pedir el almuerzo yo sola",memo:"Mamá, Ana llega a las 6. ¡Tú puedes!",
-bcap:"La pizarra de una habitación en el cuarto día. La terapeuta viene una vez; Vela está en el horario todo el día.",
-s1:"Las enfermeras entran unos minutos.",s2:"Las familias llenan el vacío cuando pueden.",s3:"Vela está junto a la cama las 24 horas, todos los días.",
-wkh:"Los seis días de una familia en el hospital, de 8 am a 8 pm",m1:"Atención habitual",m2:"Con Vela",
-g1:"Terapeuta del habla",g2:"Guía para la familia",g3:"\"Qué pasó\", con una enfermera",g4:"Práctica indicada por la terapeuta",
-f1:"personas en EE. UU. adquieren afasia cada año, casi siempre después de un derrame cerebral.",f2b:"40 seg",f2:"En Estados Unidos, alguien sufre un derrame cerebral cada 40 segundos.",f3:"por semana es lo que suelen ofrecer los servicios en los primeros tres meses. La práctica en casa indicada por el terapeuta se asoció con mayores avances.",
-i1:"Encontrar palabras",i2:"Nombrar, nivel 3",i3:"¿Qué es esto?",i4:"Escuchar otra vez",i5:"Primer sonido",i6:"La familia califica la respuesta",i7:"La dijo",i8:"Con pista",i9:"Todavía no",
-"see-h":"Pruébela. Este es un ejercicio real.","see-p":"Toque los botones de la tableta. Con la página en español, el mismo ejercicio sigue en español.",
-k1h:"Primero espera",k1p:"El silencio va antes de cualquier pista. Casi siempre la palabra llega si nadie la apura.",k2h:"Las pistas se retiran cuando vuelven las palabras",k2p:"Primer sonido, luego completar una frase, luego decirla juntos. Vela anota qué pista funcionó.",k3h:"El nivel se ajusta solo",k3p:"Cada habilidad tiene un nivel del 1 al 5. Vela busca entre un 70 y un 80% de aciertos: lo bastante difícil para avanzar, lo bastante fácil para seguir.",
-"c-h":"Conversación al ritmo del paciente","c-p":"En el juego de roles las palabras se usan de verdad: pedir el almuerzo, llamar al médico, hablar del partido. Vela nunca llena una pausa ni termina una frase. Un botón grande de \"Terminé\" cierra cualquier conversación al instante.",
-t1:"Vamos a pedir el almuerzo. ¿Qué te gustaría hoy?",tp:"Paciente",tp2:"Paciente",t2:"Quiero… la… la caliente…",t3:"14 segundos. Vela espera.",t4:"Tómate tu tiempo. Empieza con /s/.",t5:"¡Sopa! Sopa, por favor.",t6:"Sopa. ¿Qué tipo de sopa?",
-"j-h":"Una tableta, desde la UCI hasta la casa","j-p":"Los profesionales toman cada decisión. Vela hace el trabajo paciente y repetible entre una y otra.",
-j1:"UCI",j1d:"La familia recibe una guía sobre el derrame cerebral y la afasia: tarjetas con imágenes leídas en voz alta, letra grande, en su idioma.",j2:"Telemetría",j2d:"Con una enfermera, el paciente escucha qué pasó en frases cortas, cuantas veces haga falta.",j3:"Terapia del habla",j3d:"La terapeuta hace una evaluación breve y confirma el nivel de cada habilidad.",j4:"Práctica",j4d:"Vela se ajusta después de cada sesión. La terapeuta aprueba los cambios del plan.",j5:"Casa",j5d:"El plan, el historial y un resumen semanal se van a casa con el paciente.",
-r0:"Resumen semanal",r0s:"Paciente de ejemplo · 1–7 dic",rh1:"Habilidad",rh2:"Nivel",rh3:"Aciertos",rh4:"Con pista",rh5:"7 días",r9:"Sugerencia: nombrar del nivel 3 al 4",ra:"Aprobar",rk:"Mantener en 3",
-"th-h":"La terapeuta sigue a cargo","th-p":"La terapeuta define el punto de partida y aprueba cada cambio del plan. Cada semana recibe un resumen de una página y un CSV con cada intento, para que la próxima visita empiece con datos y no con suposiciones.","th-p2":"Más práctica entre sesiones, sin sumar visitas a la carga de nadie. Los datos de los pacientes nunca se venden ni se usan para publicidad.",
-"st-h":"Kelmara empezó junto a una cama de hospital","st-n":"<b>Vela</b> viene de <i>velar</i>: acompañar a alguien junto a su cama durante la noche.",
-q1:"Cuando mi madre sufrió un derrame cerebral, lo más difícil fue el lenguaje. En seis días en el hospital vio a una terapeuta del habla una sola vez.",q2:"Mi familia estuvo con ella doce horas al día, con hojas de trabajo, juegos de roles y ejercicios que hicimos nosotros mismos. Creé una aplicación para ayudar, y registraba cada intento para que pudiéramos ver qué estaba cambiando.",q3:"La mayoría de los pacientes no tiene una familia que pueda hacer eso. Vela es para ellos.",q4:"Fundador, Kelmara Health",
-"p-h":"Lleve Vela a su unidad de ictus","p-p":"Buscamos un centro de ictus que pruebe Vela con su equipo de terapia del habla, y familias que quieran acceso anticipado en casa.",
-"fs-h":"¿Cree que es un derrame? Llame al 911.",fs1:"Cara caída",fs2:"Brazo débil",fs3:"Dificultad para hablar",fs4:"Tiempo de llamar al 911",
-fl1:"Nombre",fl2:"Correo electrónico",fl3:"Soy",o1:"Parte de un hospital o clínica",o2:"Terapeuta del habla",o3:"Familiar",o4:"Otra cosa",fl4:"Mensaje (opcional)",fsub:"Enviar",fprev:"Vista previa: este formulario aún no está conectado.",
-ft:"Vela es una herramienta de práctica dirigida por profesionales. Apoya la terapia del habla y no la reemplaza, no hace diagnósticos y no es para emergencias.","ft-s":"Fuentes"};
-const EN={};
-document.querySelectorAll('[data-t]').forEach(e=>{if(!(e.dataset.t in EN)&&e.innerHTML)EN[e.dataset.t]=e.innerHTML});
-const T={en:{at:["ICU","ICU","Telemetry","Telemetry","Telemetry","Going home"],day:"Day",slp:"Therapist",tu:"<b>1</b> therapy visit, <b>0</b> hours of guided practice",tv:h=>`Same visit, plus <b>${h} hours</b> of practice the therapist set`,
-first:"It starts with /k/…",hear:"Listening: “What is this?”",s:{1:"Logged: correct, no cue.",2:"Logged: correct with the first-sound cue.",3:"Logged. Vela will bring this word back sooner."},
-ok:"Thanks. This preview doesn't send yet, so nothing was submitted.",need:"Please add your name and a valid email.",ap:"Approved. Naming moves to level 4 next session.",kp:"Kept at level 3. Vela will check again next week.",
-sk:["Naming","Understanding","Repetition","Reading","Writing"]},
-es:{at:["UCI","UCI","Telemetría","Telemetría","Telemetría","Alta a casa"],day:"Día",slp:"Terapeuta",tu:"<b>1</b> visita de terapia, <b>0</b> horas de práctica guiada",tv:h=>`La misma visita, más <b>${h} horas</b> de práctica indicada por la terapeuta`,
-first:"Empieza con /k/…",hear:"Escuchando: “¿Qué es esto?”",s:{1:"Registrado: correcto, sin pista.",2:"Registrado: correcto con la pista del primer sonido.",3:"Registrado. Vela volverá a esta palabra antes."},
-ok:"Gracias. Esta vista previa aún no envía, así que no se mandó nada.",need:"Escriba su nombre y un correo válido.",ap:"Aprobado. Nombrar pasa al nivel 4 en la próxima sesión.",kp:"Se mantiene en el nivel 3. Vela lo revisará la próxima semana.",
-sk:["Nombrar","Comprender","Repetir","Leer","Escribir"]}};
-let lang='en',mode='vela',cueOn=false,score=0,dec='';
-const B=[{d:3,s:10,e:11,k:'slp',u:1},{d:0,s:9,e:9.5,k:'fam'},{d:0,s:14,e:14.5,k:'fam'},{d:0,s:19,e:19.5,k:'fam'},{d:1,s:10,e:10.5,k:'fam'},{d:1,s:16,e:16.5,k:'fam'},{d:2,s:9,e:9.25,k:'exp'},{d:2,s:13,e:13.25,k:'exp'},{d:2,s:17,e:17.25,k:'exp'},{d:3,s:14,e:14+1/3,k:'prac'},{d:3,s:17,e:17+1/3,k:'prac'}];
-[4,5].forEach(d=>[9,11.5,14,16.5,19].forEach(s=>B.push({d,s,e:s+1/3,k:'prac'})));
-const pracH=Math.round(B.filter(b=>b.k==='prac').reduce((a,b)=>a+b.e-b.s,0)*10)/10;
+// Spanish copy, keyed like the data-t and data-label attributes. English is read from the page itself.
+const ES={
+  "skip": "Saltar al contenido",
+  "aria0": "Principal",
+  "aria1": "Inicio de Kelmara Health",
+  "aria2": "Idioma",
+  "n3": "Para terapeutas",
+  "n1": "Ver Vela",
+  "n4": "Nuestra historia",
+  "n2": "Etapa hospitalaria",
+  "n5": "Solicitar un piloto",
+
+  "title": "Una compañera de práctica que ayuda a los pacientes y a sus familias a mantener la calma, estar al día y seguir trabajando para mejorar entre una cita y otra.",
+  "lede": "Después de un derrame cerebral, la terapia del habla ocupa una o dos horas a la semana. El resto de la semana transcurre en casa, sin usted. <b>Vela</b> guía la práctica que usted indica, en inglés o en español, y le muestra qué pasó.",
+  "c2": "Verla en acción",
+  "aria3": "Un paciente usa Vela en la mesa de la cocina, desde el plan del lunes hasta el resumen semanal del domingo.",
+  "day0": "Lunes",
+  "day1": "Miércoles",
+  "day2": "Viernes",
+  "day3": "Domingo",
+  "monday0": "De parte de su terapeuta",
+  "monday1": "Nombrar objetos, 10 minutos",
+  "monday2": "Dos veces al día esta semana",
+  "roomPractice": "Práctica del habla",
+  "roomProgress": "3 de 5",
+  "roomProgress2": "4 de 5",
+  "roomProgress3": "5 de 5",
+  "roomWord": "Taza",
+  "roomWord2": "Agua",
+  "roomWord3": "Cuchara",
+  "friday0": "Para la familia",
+  "friday1": "Espere antes de ayudar.",
+  "friday2": "Dé diez segundos. Luego ofrezca el primer sonido.",
+  "night0": "Esta semana",
+  "night1": "12 de 14 sesiones hechas.",
+  "night2": "Su terapeuta ya tiene el resumen.",
+  "caption0": "Lunes, 2 p. m. De vuelta en casa después de la cita. La próxima es el jueves.",
+  "caption1": "Miércoles, 9 a. m. En casa, nadie sabe si están haciendo bien la hoja de ejercicios.",
+  "caption2": "Viernes, 7 p. m. La familia quiere ayudar y termina completando las frases.",
+  "caption3": "Domingo, 9 p. m. La cita es mañana. ¿Qué hay para mostrar de la semana?",
+  "ariaPause": "Pausar la escena",
+  "aria4": "Día y hora",
+  "aria5": "Lunes, 2 p. m.",
+  "aria6": "Miércoles, 9 a. m.",
+  "aria7": "Viernes, 7 p. m.",
+  "aria8": "Domingo, 9 p. m.",
+
+  "roomhOut": "Una semana en casa. Dos citas de terapia del habla.",
+  "roomhIn": "Una semana en rehabilitación. Una hora de terapia del habla al día.",
+  "roundsOut": "La terapia del habla ambulatoria suele ser de dos citas por semana. Su paciente vuelve a casa con una hoja de ejercicios y pasan días hasta que usted vuelve a escucharlo hablar.",
+  "roundsIn": "En rehabilitación hospitalaria, la terapia del habla dura alrededor de una hora al día. Las otras 23 horas pasan en una habitación de hospital, sin nadie capacitado con quien practicar.",
+  "aria14": "Tipo de atención",
+  "careIn": "Hospitalaria",
+  "careOut": "Ambulatoria",
+  "stayOut": "<b>2</b> de 168 horas",
+  "stayIn": "<b>7</b> de 168 horas",
+  "unit": "Cada cuadro es una hora",
+  "appointmentOut": "Terapia del habla: lunes y jueves a las 10 a. m. Las otras 166 horas transcurren sin terapeuta.",
+  "appointmentIn": "Terapia del habla: todos los días a las 10 a. m. Las otras 161 horas transcurren sin terapeuta.",
+  "hour0": "12 a. m.",
+  "hour6": "6 a. m.",
+  "hour12": "12 p. m.",
+  "hour18": "6 p. m.",
+  "weekday0": "Lun",
+  "weekday1": "Mar",
+  "weekday2": "Mié",
+  "weekday3": "Jue",
+  "weekday4": "Vie",
+  "weekday5": "Sáb",
+  "weekday6": "Dom",
+
+  "observed": "Una o dos horas a la semana no bastan, justo cuando más importa practicar",
+  "f3": "a la semana es el promedio que reportan los servicios clínicos en los primeros tres meses después del inicio de la afasia.",
+  "f4": "Un análisis de 959 personas con afasia en 25 ensayos asoció la mayor recuperación del lenguaje con terapia frecuente, de tres a cinco días o más por semana, con práctica indicada para el hogar, a una intensidad y duración mayores que las que reportan los servicios clínicos habituales.",
+  "releaseSource": "Ambos datos: RELEASE Collaborators, Stroke, 2022",
+
+  "aph": "Vela tiene cuatro tareas",
+  "aplede": "Usted define el plan en la clínica. En casa, Vela guía cada ejercicio, enseña a la familia cuándo ayudar y lleva un registro para la próxima cita.",
+  "ap1n": "Rehabilitar",
+  "ap1w": "En casa, todos los días",
+  "ap1l": "Práctica diaria con el plan que usted indica.",
+  "ap1i1": "Sesiones breves, con la frecuencia que usted indique.",
+  "ap1i2": "Vela sugiere cuándo subir de nivel. Usted lo aprueba.",
+  "ap2n": "Educar",
+  "ap2w": "Desde la primera semana",
+  "ap2l": "La familia aprende cómo ayudar.",
+  "ap2i1": "Una guía para la familia explica la afasia con tarjetas ilustradas que Vela lee en voz alta.",
+  "ap2i2": "Muestra cómo dar una pista sin responder por el paciente.",
+  "ap2i3": "En inglés o en español.",
+  "ap3n": "Informar",
+  "ap3w": "Antes de cada cita",
+  "ap3l": "Usted sabe qué pasó antes de que llegue el paciente.",
+  "ap3i1": "Una página muestra la semana, habilidad por habilidad.",
+  "ap3i2": "Un archivo CSV recoge cada intento y qué pista funcionó.",
+  "ap3i3": "La familia ve los mismos avances.",
+  "ap4n": "Después del alta",
+  "ap4w": "Tras el alta de terapia",
+  "ap4l": "La práctica continúa cuando terminan las citas.",
+  "ap4i1": "El paciente conserva el plan y el historial de práctica.",
+  "ap4i2": "Si se retoma la terapia, el resumen ya está listo.",
+
+  "turn": "La misma semana con Vela",
+  "plan": "En la cita del lunes, usted indica diez minutos de práctica para nombrar objetos, dos veces al día. En este ejemplo, su paciente completa 12 de las 14 sesiones y la familia abre la guía el lunes y el viernes.",
+  "wkh": "Semana de ejemplo. Un cuadro de color es una hora con una cita, una sesión de práctica o la guía para la familia.",
+  "aria9": "Comparar",
+  "m1": "Atención habitual",
+  "m2": "Con Vela",
+  "g1": "Cita de terapia",
+  "g2": "Guía para la familia",
+  "g4": "Sesión de práctica",
+  "usualTotal": "<b>2</b> citas de terapia. Lo que pasó en casa no queda registrado.",
+  "velaTotal": "<b>2</b> citas de terapia, más <b>12</b> de 14 sesiones de práctica: dos horas más de práctica guiada.",
+
+  "aria10": "Ejemplo de resumen semanal",
+  "r0": "Resumen semanal",
+  "r0s": "Datos de ejemplo · 1–7 dic",
+  "rh1": "Habilidad",
+  "rh2": "Nivel",
+  "rh3": "Sin pista",
+  "rh4": "Con pista",
+  "rh5": "7 días",
+  "skill0": "Denominación",
+  "skill1": "Comprensión",
+  "skill2": "Repetición",
+  "skill3": "Lectura",
+  "skill4": "Escritura",
+  "rdef": "Porcentaje de intentos correctos sin pista y con pista. 12 de 14 sesiones completadas.",
+  "r9": "Sugerencia: denominación del nivel 3 al 4",
+  "ra": "Aprobar",
+  "rk": "Mantener en 3",
+  "ap": "Aprobado. Denominación pasa al nivel 4 en la próxima sesión.",
+  "kp": "Se mantiene en el nivel 3. Vela lo revisará la próxima semana.",
+  "th-h": "Usted sigue a cargo",
+  "th-p": "Usted define el plan y el nivel inicial. Vela sugiere cuándo cambiar de nivel. Nada del plan cambia hasta que usted lo aprueba.",
+  "th-p2": "Cada semana recibe un resumen de una página y un CSV con cada intento antes de la próxima cita. Los datos de los pacientes nunca se venden ni se usan para publicidad.",
+
+  "aria11": "Ejemplo de ejercicio de denominación",
+  "i1": "Encontrar palabras",
+  "i2": "Denominación, nivel 3",
+  "exerciseLang": "Español",
+  "i3": "¿Qué es esto?",
+  "i4": "Oír otra vez",
+  "i5": "Primer sonido",
+  "aria12": "La familia registra la respuesta",
+  "i6": "La familia registra la respuesta",
+  "i7": "Sin ayuda",
+  "i8": "Con pista",
+  "i9": "Aún no",
+  "first": "Empieza con /t/…",
+  "hear": "Vela pregunta otra vez: “¿Qué es esto?”",
+  "score1": "Registrado: correcto, sin pista.",
+  "score2": "Registrado: correcto con la pista del primer sonido.",
+  "score3": "Registrado. Vela volverá a esta palabra antes.",
+  "see-h": "Pruebe un ejercicio de denominación",
+  "see-p": "Esta es una muestra simplificada de un solo ejercicio. Toque los botones de la tableta. Si cambia la página a inglés, el ejercicio cambia también.",
+  "k1h": "Primero espera",
+  "k1p": "El silencio va antes de cualquier pista. El paciente tiene tiempo para responder.",
+  "k2h": "Las pistas se retiran a medida que vuelven las palabras",
+  "k2p": "Primer sonido, luego completar una frase, luego decirla juntos. Vela anota qué pista funcionó.",
+  "k3h": "La familia registra cada respuesta",
+  "k3p": "Sin ayuda, con pista o aún no. Una palabra marcada “aún no” vuelve antes.",
+
+  "c-h": "Conversación al ritmo del paciente",
+  "c-p": "En el juego de roles las palabras se usan de verdad: pedir el almuerzo, llamar al médico, hablar del partido. Vela nunca llena una pausa ni termina una frase. Un botón grande de “Terminé” cierra cualquier conversación al instante.",
+  "txcap": "Conversación de ejemplo",
+  "tp": "Paciente",
+  "t1": "Vamos a pedir el almuerzo. ¿Qué le gustaría hoy?",
+  "t2": "Quiero… la… la caliente…",
+  "t3": "14 segundos. Vela espera.",
+  "t4": "Tómese su tiempo. Empieza con /s/.",
+  "t5": "¡Sopa! Sopa, por favor.",
+  "t6": "Sopa. ¿Qué tipo de sopa?",
+
+  "st-h": "Doce horas al día junto a su cama",
+  "st-n": "<b>Vela</b> viene de <i>velar</i>: acompañar a alguien junto a su cama durante la noche.",
+  "q1": "Cuando mi madre sufrió un derrame cerebral, lo más difícil fue el lenguaje. En seis días en el hospital tuvo terapia del habla una sola vez.",
+  "q2": "Mi familia estuvo con ella doce horas al día, con hojas de trabajo, juegos de roles y ejercicios que hicimos nosotros mismos. Creé una aplicación para ayudar, y registraba cada intento para que pudiéramos ver qué estaba cambiando.",
+  "q3": "La mayoría de los pacientes no tiene una familia que pueda hacer eso. Vela es para ellos.",
+  "q4": "Fundador, Kelmara Health",
+
+  "j-h": "La etapa hospitalaria",
+  "j-p": "Hacia allá va Vela. La recuperación comienza días antes de la primera cita en la clínica, en una habitación de hospital donde el paciente pasa la mayor parte del tiempo a solas. La misma tableta podría empezar allí y llegar a su clínica con el historial de lo que el paciente practicó.",
+  "j-e": "Los estudios que observaron a pacientes hospitalizados tras un derrame cerebral los encontraron solos más de la mitad del día: una mediana del 53.7% en una revisión de estudios observacionales, el 60% en cuatro unidades de rehabilitación de Inglaterra y más del 60% en unidades de atención aguda.",
+  "ref2": "West y Bernhardt, 2012",
+  "ref1": "Chouliara y cols., 2021",
+  "ref0": "Bernhardt y cols., 2004",
+  "j1": "UCI",
+  "j1d": "La familia recibe una guía sobre el derrame cerebral y la afasia: tarjetas ilustradas leídas en voz alta, con letra grande, en su idioma.",
+  "j2": "Telemetría",
+  "j2d": "Con el personal de enfermería, el paciente escucha qué pasó en frases cortas, cuantas veces haga falta.",
+  "j3": "Terapia del habla",
+  "j3d": "Su terapeuta hace una evaluación inicial breve y confirma el nivel de cada habilidad.",
+  "j4": "Práctica",
+  "j4d": "Empieza la práctica diaria con el plan indicado en terapia.",
+  "j5": "Clínica ambulatoria",
+  "j5d": "El paciente llega con el plan, el historial de práctica y el resumen semanal.",
+
+  "p-h": "Lleve Vela a su clínica",
+  "p-p": "Buscamos una clínica ambulatoria de terapia del habla para un programa piloto de Vela con pacientes y familias entre citas.",
+  "fl1": "Nombre",
+  "fl2": "Correo electrónico",
+  "fl3": "Soy",
+  "o1": "Parte del equipo de una clínica",
+  "o2": "Terapeuta del habla",
+  "o3": "Familiar",
+  "o4": "Otro",
+  "fl4": "Sobre su clínica (opcional)",
+  "fprev": "Vista previa: este formulario aún no está conectado.",
+  "ok": "Gracias. Esta vista previa aún no envía, así que no se mandó nada.",
+  "need": "Escriba su nombre y un correo válido.",
+
+  "ft": "Vela es una herramienta de práctica dirigida por profesionales clínicos. Apoya la terapia del habla y no la reemplaza, no hace diagnósticos y no es para emergencias. Si cree que alguien está teniendo un derrame cerebral, llame al 911.",
+  "asa": "Señales de un derrame cerebral, American Stroke Association",
+  "ft-s": "Fuentes"
+};
 const $=id=>document.getElementById(id);
-function drawWeek(){
-  const t=T[lang];
-  let h='<div></div>'+t.at.map((w,i)=>`<div class="dh"><b>${t.day} ${i+1}</b>${w}</div>`).join('');
-  h+='<div class="hours">'+[8,12,16,20].map(x=>`<span style="top:${(x-8)/12*100}%">${x>12?x-12:x}${x>=12?'p':'a'}</span>`).join('')+'</div>';
-  for(let d=0;d<6;d++)h+='<div class="col">'+B.filter(b=>b.d===d).map(b=>`<div class="blk ${b.k}${mode==='usual'&&!b.u?' off':''}" style="top:${(b.s-8)/12*100}%;height:${(b.e-b.s)/12*100}%">${b.k==='slp'?t.slp:''}</div>`).join('')+'</div>';
-  $('wk').innerHTML=h;
-  $('tally').innerHTML=mode==='usual'?t.tu:t.tv(pracH);
-  $('m-usual').setAttribute('aria-pressed',mode==='usual');$('m-vela').setAttribute('aria-pressed',mode==='vela');
+const labels=[...document.querySelectorAll('[data-label]')].map(el=>[el,el.getAttribute('aria-label')]);
+const EN={};
+document.querySelectorAll('[data-t]').forEach(el=>{if(!(el.dataset.t in EN))EN[el.dataset.t]=el.innerHTML});
+let lang='en';
+const copy=key=>(lang==='es'?ES:EN)[key];
+function display(el,key){el.dataset.t=key;el.innerHTML=copy(key)}
+
+// Week grids. The sample week: two visits, the family guide twice, and 12 of 14 practice sessions.
+let mode='vela',care='out';
+const visits=[{d:0,s:10,k:'slp'},{d:3,s:10,k:'slp'}];
+const withVela=[{d:0,s:14,k:'fam'},{d:4,s:19,k:'fam'}];
+const missed=new Set(['2-18','5-9']);
+for(let d=0;d<7;d++) for(const s of [d===0?15:9,18]) if(!missed.has(d+'-'+s)) withVela.push({d,s,k:'prac'});
+const legend={slp:'g1',fam:'g2',prac:'g4'};
+function matrix(events,animate){
+  let html='<span></span>'+[0,6,12,18].map(h=>`<small data-t="hour${h}">${copy('hour'+h)}</small>`).join('');
+  for(let d=0;d<7;d++){
+    html+=`<span data-t="weekday${d}">${copy('weekday'+d)}</span>`;
+    for(let h=0;h<24;h++){
+      const e=events.find(e=>e.d===d&&e.s===h);
+      if(!e){html+='<i></i>';continue}
+      // Cells that Vela adds pop in one after another when the comparison is switched on.
+      const pop=animate&&e.k!=='slp'?` style="--delay:${withVela.indexOf(e)*35}ms"`:'';
+      html+=`<i role="img" aria-label="${copy(legend[e.k])}, ${copy('weekday'+d)} ${h}:00" class="${e.k}${pop?' fill':''}"${pop}></i>`;
+    }
+  }
+  return html;
 }
-const REP=[[3,71,22,[52,58,61,60,66,69,71]],[4,84,9,[80,79,83,82,85,84,84]],[2,63,30,[55,57,56,60,61,64,63]],[3,76,12,[70,72,71,75,74,77,76]],[2,58,35,[49,50,54,53,57,56,58]]];
-function spark(v){const w=100,h=24,mn=40,mx=90;const pts=v.map((y,i)=>[(i/(v.length-1)*w).toFixed(1),(h-(y-mn)/(mx-mn)*h).toFixed(1)]);const l=pts[pts.length-1];return `<svg class="sp" viewBox="-4 -4 ${w+8} ${h+8}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--green)" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${l[0]}" cy="${l[1]}" r="3.2" fill="var(--green)"/></svg>`}
-function drawRep(){const t=T[lang];$('rep').innerHTML=REP.map((r,i)=>`<tr><td>${t.sk[i]}</td><td class="n">${r[0]}</td><td class="n">${r[1]}%</td><td class="n">${r[2]}%</td><td>${spark(r[3])}</td></tr>`).join('');}
-function drawPad(){const t=T[lang];$('ilang').textContent=lang.toUpperCase();$('cue').textContent=score?t.s[score]:(cueOn?t.first:'');document.querySelectorAll('.sc button').forEach(b=>b.classList.toggle('on',+b.dataset.s===score));if(dec)$('r9').textContent=t[dec];}
-function setLang(l){
-  lang=l;document.documentElement.lang=l;const D=l==='es'?ES:EN;
-  document.querySelectorAll('[data-t]').forEach(e=>{const v=D[e.dataset.t];if(v!==undefined)e.innerHTML=v});
-  $('l-en').setAttribute('aria-pressed',l==='en');$('l-es').setAttribute('aria-pressed',l==='es');
-  drawWeek();drawRep();drawPad();try{localStorage.setItem('kelmara-lang',l)}catch(e){}
+function drawWeek(animate=false){
+  const inpatient=care==='in';
+  $('stay').innerHTML=matrix(inpatient?[0,1,2,3,4,5,6].map(d=>({d,s:10,k:'slp'})):visits);
+  display($('roomh'),inpatient?'roomhIn':'roomhOut');
+  display($('rounds'),inpatient?'roundsIn':'roundsOut');
+  display($('stayh'),inpatient?'stayIn':'stayOut');
+  display($('appt'),inpatient?'appointmentIn':'appointmentOut');
+  $('c-in').setAttribute('aria-pressed',inpatient);
+  $('c-out').setAttribute('aria-pressed',!inpatient);
+  $('wk').innerHTML=matrix(mode==='vela'?[...visits,...withVela]:visits,animate);
+  display($('tally'),mode==='vela'?'velaTotal':'usualTotal');
+  $('m-usual').setAttribute('aria-pressed',mode==='usual');
+  $('m-vela').setAttribute('aria-pressed',mode==='vela');
 }
-$('l-en').addEventListener('click',()=>setLang('en'));$('l-es').addEventListener('click',()=>setLang('es'));
-$('m-usual').addEventListener('click',()=>{mode='usual';drawWeek()});$('m-vela').addEventListener('click',()=>{mode='vela';drawWeek()});
-$('first').addEventListener('click',()=>{cueOn=true;score=0;drawPad()});
-$('hear').addEventListener('click',()=>{score=0;$('cue').textContent=T[lang].hear});
-document.querySelectorAll('.sc button').forEach(b=>b.addEventListener('click',()=>{score=+b.dataset.s;drawPad()}));
-$('ap').addEventListener('click',()=>{dec='ap';drawPad()});$('kp').addEventListener('click',()=>{dec='kp';drawPad()});
-$('f').addEventListener('submit',e=>{e.preventDefault();const n=$('f-name').value.trim(),m=$('f-email').value.trim();$('ok').textContent=(n&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))?T[lang].ok:T[lang].need});
-let saved='en';try{saved=localStorage.getItem('kelmara-lang')||'en'}catch(e){}
+$('c-in').addEventListener('click',()=>{care='in';drawWeek()});
+$('c-out').addEventListener('click',()=>{care='out';drawWeek()});
+$('m-usual').addEventListener('click',()=>{mode='usual';drawWeek()});
+$('m-vela').addEventListener('click',()=>{mode='vela';drawWeek(true)});
+
+// Weekly summary. Sample figures: level, % correct with no cue, % correct after a cue, and seven days of the first.
+const sample=[
+  [3,82,12,[70,72,75,74,79,81,82]],
+  [4,76,15,[77,75,78,76,77,75,76]],
+  [2,63,30,[66,68,64,65,61,64,63]],
+  [3,71,17,[64,66,65,69,68,72,71]],
+  [2,58,35,[57,59,56,58,57,59,58]]
+];
+function spark(values){
+  // One scale for every row, set to the range the sample covers, so the lines can be compared.
+  const w=100,h=24,low=54,high=84;
+  const points=values.map((y,i)=>[(i/(values.length-1)*w).toFixed(1),(h-(y-low)/(high-low)*h).toFixed(1)]);
+  const last=points[points.length-1];
+  return `<svg class="sp" viewBox="-4 -4 ${w+8} ${h+8}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${points.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--green)" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path d="M${last[0]} ${last[1]}h.01" fill="none" stroke="var(--green)" stroke-width="6.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function drawSummary(){
+  $('rep').innerHTML=sample.map(([level,alone,cued,trend],i)=>`<tr><td data-t="skill${i}">${copy('skill'+i)}</td><td class="n">${level}</td><td class="n">${alone}%</td><td class="n">${cued}%</td><td>${spark(trend)}</td></tr>`).join('');
+}
+$('ap').addEventListener('click',()=>display($('r9'),'ap'));
+$('kp').addEventListener('click',()=>display($('r9'),'kp'));
+
+// Sample exercise
+const scores=[...document.querySelectorAll('.sc button')];
+function mark(score){scores.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===score))}
+$('first').addEventListener('click',()=>{mark(0);display($('cue'),'first')});
+$('hear').addEventListener('click',()=>{mark(0);display($('cue'),'hear')});
+scores.forEach(b=>b.addEventListener('click',()=>{mark(+b.dataset.s);display($('cue'),'score'+b.dataset.s)}));
+
+// Pilot form. It says what is missing in words and moves focus to the first field that needs fixing.
+$('f').addEventListener('submit',event=>{
+  event.preventDefault();
+  const fields=[$('f-name'),$('f-email')];
+  const bad=fields.filter(f=>f.id==='f-name'?!f.value.trim():!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value.trim()));
+  fields.forEach(f=>{
+    f.setAttribute('aria-invalid',bad.includes(f));
+    bad.includes(f)?f.setAttribute('aria-describedby','ok'):f.removeAttribute('aria-describedby');
+  });
+  display($('ok'),bad.length?'need':'ok');
+  if(bad.length) bad[0].focus();
+});
+
+// Hero scene
+const scene=$('scene');
+const caption=scene.nextElementSibling;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const phases=['monday','wednesday','friday','night'];
+// The hour hand moves clockwise to each phase's time: 2 pm, 9 am, 7 pm, 9 pm.
+const elapsedHours=[0,7,17,19];
+const dots=[...caption.querySelectorAll('.dots button')];
+let step=0,timer,deadline,remaining,onScreen=true,held=false,asleep=false;
+// Scene text keeps its letterforms: a line that is too wide gets a smaller size, never squeezed glyphs.
+function fit(){
+  scene.querySelectorAll('[data-fit]').forEach(text=>{
+    text.style.fontSize='';
+    const width=text.getComputedTextLength(),max=+text.dataset.fit;
+    if(width>max) text.style.fontSize=(parseFloat(getComputedStyle(text).fontSize)*max/width).toFixed(2)+'px';
+  });
+}
+function show(){
+  const index=step%4,phase=phases[index];
+  const hours=24*Math.floor(step/4)+elapsedHours[index];
+  scene.dataset.phase=phase;
+  scene.querySelector('.hr').style.transform=`rotate(${hours*30+60}deg)`;
+  scene.querySelector('.mn').style.transform=`rotate(${step*360}deg)`;
+  scene.querySelectorAll('[data-card]').forEach(card=>card.classList.toggle('current',card.dataset.card===phase));
+  caption.querySelectorAll('[data-time]').forEach(line=>line.classList.toggle('current',line.dataset.time===phase));
+  dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===index));
+}
+function schedule(delay){
+  clearTimeout(timer);
+  remaining=delay;
+  if(reduced.matches||asleep) return;
+  deadline=performance.now()+delay;
+  timer=setTimeout(advance,delay);
+}
+function advance(){
+  scene.classList.remove('opening');
+  step++;
+  show();
+  schedule(6000);
+}
+function restart(){
+  scene.classList.remove('play','opening');
+  step=0;
+  show();
+  void scene.getBoundingClientRect();
+  if(!reduced.matches) scene.classList.add('play','opening');
+  schedule(6000);
+}
+// The scene rests when it is paused, off screen or in a hidden tab, so it never competes with scrolling.
+function rest(){
+  const sleep=held||document.hidden||!onScreen;
+  if(sleep===asleep) return;
+  asleep=sleep;
+  scene.classList.toggle('paused',sleep);
+  if(reduced.matches) return;
+  // Pause CSS transitions too, so the clock and light resume mid-sweep.
+  scene.getAnimations({subtree:true}).forEach(animation=>{
+    if('transitionProperty' in animation) sleep?animation.pause():animation.play();
+  });
+  if(sleep){
+    clearTimeout(timer);
+    if(deadline) remaining=Math.max(0,deadline-performance.now());
+    deadline=0;
+  }else schedule(remaining);
+}
+// Dots jump to a weekday, then autoplay resumes after a longer hold.
+dots.forEach((dot,i)=>dot.addEventListener('click',()=>{
+  scene.classList.remove('opening');
+  step+=(i-step%4+4)%4;
+  show();
+  schedule(12000);
+}));
+$('pp').addEventListener('click',()=>{held=!held;$('pp').setAttribute('aria-pressed',held);rest()});
+reduced.addEventListener('change',restart);
+document.addEventListener('visibilitychange',rest);
+new IntersectionObserver(entries=>{onScreen=entries[entries.length-1].isIntersecting;rest()}).observe(scene);
+
+// Language
+function setLang(next){
+  lang=next;
+  document.documentElement.lang=lang;
+  labels.forEach(([el,english])=>el.setAttribute('aria-label',lang==='es'?ES[el.dataset.label]:english));
+  document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=copy(el.dataset.t)});
+  $('l-en').setAttribute('aria-pressed',lang==='en');
+  $('l-es').setAttribute('aria-pressed',lang==='es');
+  drawWeek();
+  drawSummary();
+  fit();
+  try{localStorage.setItem('kelmara-lang',lang)}catch(error){}
+}
+$('l-en').addEventListener('click',()=>setLang('en'));
+$('l-es').addEventListener('click',()=>setLang('es'));
+let saved='en';
+try{saved=localStorage.getItem('kelmara-lang')||'en'}catch(error){}
+restart();
+rest();
 setLang(saved==='es'?'es':'en');
+document.fonts.ready.then(fit);
 }
 </script>
 </body>
