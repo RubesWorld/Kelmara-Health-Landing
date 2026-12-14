@@ -1,10 +1,11 @@
 # Kelmara Health landing page
 
-Single-file marketing site for Kelmara Health and Vela, the bilingual (EN/ES) speech practice partner at the bedside.
+Marketing site for Kelmara Health and Vela, the bilingual (EN/ES) speech practice companion for people with aphasia after a stroke. The home page is written for outpatient speech therapy clinics.
 
 - `index.html` is the whole site (inline CSS and JS, Google Fonts). Open it in a browser or serve it from any static host.
-- Language toggle: text carries `data-t` keys, Spanish strings live in the `T.es` dictionary in the script.
+- `thumb.png` is the link preview image (1200 x 630) named in the page's Open Graph tags. Its address points at `kelmara-health-landing.vercel.app`, so change it if the site moves to another domain.
+- Language toggle: text carries `data-t` keys. English is in the markup and Spanish strings live in the `ES` dictionary in the script, so every string needs both.
 
 ## Open items
-- The pilot sign-up form is not wired to an endpoint yet. It only validates and shows a thank-you note.
+- The pilot request form is not wired to an endpoint yet. It validates, says on the page that it is a preview, and sends nothing.
 - The founder letter quote is a draft and needs Ruben's edit before launch.
