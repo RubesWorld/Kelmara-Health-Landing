@@ -1265,13 +1265,18 @@ const CFG = {
     bloom: .05, threshold: 1, knee: .45, levels: 5, exposure: 1.12, grain: .85
   },
   quality: {
-    dpr: 2, desktop: 3600000, mobile: 1500000, memory: 4, msaa: 4,
-    frames: 30, least: 8, window: 600, limit: 22, step: .85, floor: .6, fontWait: 1500, startup: 10000, stillMs: 38,
-    probe: 12, probes: 3, capMax: 45, hopeless: 60
+    dpr: 2, desktop: 3600000, mobile: 1500000, memory: 4, msaa: 4, fontWait: 1500, startup: 10000,
+    // A sample is the median of `frames` frame times, or of fewer once `window` ms and `least` frames are in.
+    frames: 30, least: 5, window: 600, probe: 12, probes: 3, capMax: 45,
+    // Frame times in ms. Past `limit` the effects go, past `slow` a share of the pixels, past `stillMs` the motion.
+    // Past `hopeless` nothing could save the motion, so nothing else is tried first.
+    limit: 23, slow: 35, stillMs: 38, hopeless: 90,
+    // keep: the least share of the resolution, per side. gain: what is given up must bring the frame time down to this share to stay given up.
+    keep: .75, gain: .9, settle: 1500, confirm: 2, calm: 10, retries: 3, thaw: 5000
   },
   ui: {
     width: 1536, height: 1110, bezel: 44, corner: 50, fade: .5, cycle: 6.4,
-    wordFade: .32, listeningSpeed: 6, listeningHeight: 22, fps: 30, mobileFps: 20, font: '"Atkinson Hyperlegible", sans-serif',
+    wordFade: .32, listeningSpeed: 6, listeningHeight: 22, fps: 30, mobileFps: 20, slack: .004, phone: 2/3, font: '"Atkinson Hyperlegible", sans-serif',
     paper: '#fbfcfb', ink: '#13201b', muted: '#4a5a54', green: '#0f5b47',
     brand: '#0b5945', tile: '#eef6f3', line: '#bfd6ce', mint: '#90d8be',
     night: '#163e32', light: '#effff8', gold: '#9b6902', cream: '#fcf4e9',
@@ -1293,7 +1298,7 @@ const on = (el, name, fn) => el.addEventListener(name, fn, {signal: listeners.si
 const clamp = x => Math.min(1, Math.max(0,x));
 const smooth = x => clamp(x)**2 * (3-2*clamp(x));
 const tau = Math.PI*2;
-let failed = false, frame, observer, timeout, renderer;
+let failed = false, frame, observer, timeout, renderer, readout;
 
 function fallback(error) {
   if (failed) return;
@@ -1305,6 +1310,7 @@ function fallback(error) {
   listeners.abort();
   observer?.disconnect();
   console.warn('Vela stage unavailable', error);
+  readout?.remove();
   renderer?.dispose();
 }
 
@@ -1362,7 +1368,21 @@ function write(c,text,x,y,size,width,color,align='left',weight=700) {
 
 function tabletDisplay(texture,mobile) {
   const u = CFG.ui, W = u.width, H = u.height, m = u.margin;
-  const sheet = () => surface(W,H);
+  // A phone shows the tablet small. Its sheets are drawn at two thirds of the size, which is still more
+  // than the screen can show and is less than half the work to paint and to upload.
+  const k = mobile && innerWidth<=540 ? u.phone : 1;
+  function sheet() {
+    const c = surface(Math.round(W*k),Math.round(H*k));
+    c.scale(c.canvas.width/W,c.canvas.height/H);
+    return c;
+  }
+  // Copies one sheet onto another, pixel for pixel.
+  function stamp(to,from) {
+    to.save();
+    to.resetTransform();
+    to.drawImage(from.canvas,0,0);
+    to.restore();
+  }
   const front = sheet(), card = sheet(), previous = sheet(), group = sheet();
   const map = texture(front);
   const decoder = document.createElement('textarea');
@@ -1437,7 +1457,7 @@ function tabletDisplay(texture,mobile) {
     write(group,copy('roomProgress'+suffix),x,498,48,width,u.muted);
     write(group,copy('roomWord'+suffix),x,755,u.word,width,u.ink);
     card.globalAlpha = still?1:smooth(Math.min(local,span-local)/u.wordFade);
-    card.drawImage(group.canvas,0,0);
+    stamp(card,group);
     card.globalAlpha = 1;
   }
 
@@ -1489,7 +1509,7 @@ function tabletDisplay(texture,mobile) {
     get night() { return night; },
     change(next,t,instant) {
       priorNight = night;
-      previous.drawImage(front.canvas,0,0);
+      stamp(previous,front);
       before = light;
       index = next;
       since = t;
@@ -1500,16 +1520,16 @@ function tabletDisplay(texture,mobile) {
     update(t,still) {
       const alpha = smooth((t-fadeStart)/u.fade);
       const interval = 1/(mobile?u.mobileFps:u.fps);
-      if (!dirty && index===1 && !still && t-lastPaint+1e-6<interval) return light;
+      if (!dirty && index===1 && !still && t-lastPaint<interval-u.slack) return light;
       if (!dirty && fadeStart===-Infinity && (index!==1 || still)) return light;
       if (dirty || index===1) {
         paint(index,t-since+u.wordFade,still);
         lastPaint = t;
       }
-      if (alpha<1) front.drawImage(previous.canvas,0,0);
+      if (alpha<1) stamp(front,previous);
       else fadeStart = -Infinity;
       front.globalAlpha = alpha;
-      front.drawImage(card.canvas,0,0);
+      stamp(front,card);
       front.globalAlpha = 1;
       map.needsUpdate = true;
       dirty = false;
@@ -1520,9 +1540,11 @@ function tabletDisplay(texture,mobile) {
   };
 }
 
-function monitorDisplay(texture) {
+function monitorDisplay(texture,mobile) {
   const p = CFG.monitor, c = surface(p.width,p.height), map = texture(c);
   map.generateMipmaps = false;
+  // The monitor is out of focus, so a phone redraws it less often.
+  const interval = 1/(mobile?CFG.ui.mobileFps:CFG.ui.fps);
   let last = -Infinity;
   const length = p.width*.72;
   function signal(i,x) {
@@ -1537,7 +1559,7 @@ function monitorDisplay(texture) {
     return v;
   }
   return {map, update(t,still,force) {
-    if (!force && t-last<1/CFG.ui.fps) return;
+    if (!force && t-last<interval-CFG.ui.slack) return;
     last = t;
     c.fillStyle = p.background;
     c.fillRect(0,0,p.width,p.height);
@@ -1664,7 +1686,7 @@ function build(T,RoundedBoxGeometry,fonts) {
   Object.assign(shadow,{radius:S.radius,blurSamples:S.samples,bias:S.bias});
 
   const turn = place(focus,new T.Group());
-  const screen = tabletDisplay(texture,mobile), vitals = monitorDisplay(texture);
+  const screen = tabletDisplay(texture,mobile), vitals = monitorDisplay(texture,mobile);
   screen.map.anisotropy = Math.min(D.anisotropy,r.capabilities.getMaxAnisotropy());
   vitals.map.minFilter = T.LinearFilter;
   const dock = box(turn,D.dock,.048,satin(D.dockColor,.42,.55),0,D.dock[1]/2,0);
@@ -1918,7 +1940,9 @@ function build(T,RoundedBoxGeometry,fonts) {
       frag=vec4(srgb(max(c,vec3(0.))),1.);
     }`);
 
-  let ceiling=Q.dpr, scale=0,width=0,height=0,tier=0,serial=0;
+  // share: the part of the full resolution in use, per side. tier: how many of the three effects are off.
+  let share=1, scale=0,width=0,height=0,tier=0,serial=0;
+  let frozen=false, frozenAt=0, thawed=false;
   let shiftX,shiftY,unit,scroll=0;
   const stats = {fps:0,frameMs:0,cpuMs:0,calls:0,triangles:0};
   const intervals = [], costs = [];
@@ -1944,7 +1968,9 @@ function build(T,RoundedBoxGeometry,fonts) {
     shiftX = 2*center.x-1;
     shiftY = 2*(center.y+L.anchor*unit/height)-1;
     const budget = Math.sqrt((mobile?Q.mobile:Q.desktop)/(width*height));
-    scale = Math.min(ceiling,devicePixelRatio||1,budget,gl.getParameter(gl.MAX_TEXTURE_SIZE)/Math.max(width,height));
+    const full = Math.min(Q.dpr,devicePixelRatio||1,budget,gl.getParameter(gl.MAX_TEXTURE_SIZE)/Math.max(width,height));
+    // A still picture is drawn once, so it always gets every pixel.
+    scale = full*(stationary()?1:share);
     const w = Math.max(1,Math.round(width*scale)), h = Math.max(1,Math.round(height*scale));
     if (canvas.width!==w || canvas.height!==h) r.setSize(w,h,false);
     main.setSize(w,h);
@@ -1956,15 +1982,28 @@ function build(T,RoundedBoxGeometry,fonts) {
     final.u.wide.value = !small;
     intervals.length = costs.length = 0;
     readScroll();
+    report();
   }
+  // The governor samples the frame time. When the scene runs slow it gives things up in the order a viewer
+  // misses them least: the three effects first, then a quarter of the resolution, and the motion last.
+  // Sharpness outranks speed: thirty frames a second with every pixel beats forty-five with fewer.
   let limit = Q.limit, holding = 0, asked = 0;
-  const idle = [];
+  let born = 0, disturbed = false, strikes = 0, calm = 0, tries = 0, resume = 0;
+  let beat = 0, pending = false, futile = false, base = 0, vain = false;
+  const idle = [], events = [];
+  function note(text) {
+    events.push(((performance.now()-born)/1000).toFixed(1)+' s: '+text);
+    if (events.length>6) events.shift();
+    report();
+  }
   function median(values) {
     values.sort((a,b)=>a-b);
     const i = values.length>>1;
     return values.length%2 ? values[i] : (values[i-1]+values[i])/2;
   }
   function measure(ms,cpu) {
+    // A scene that has just started stutters while the page loads. Those frames are not sampled.
+    if (performance.now()-born<Q.settle) return;
     intervals.push(ms);
     costs.push(cpu);
     // A sample is thirty frames. On a slow device it closes sooner, once enough time and frames are in,
@@ -1975,21 +2014,85 @@ function build(T,RoundedBoxGeometry,fonts) {
     stats.cpuMs = median(costs);
     stats.fps = 1000/stats.frameMs;
     intervals.length = costs.length = 0;
-    if (stats.frameMs<=limit) return;
-    // Slow frames have two causes. Ask the display for its own rhythm before lowering quality.
-    if (asked<Q.probes) { holding = Q.probe; return; }
-    // On a dense display the picture never drops below one sample per CSS pixel.
-    const floor = devicePixelRatio>1.25 ? Math.max(1,Q.floor) : Q.floor;
-    if (scale>floor) {
-      // Frame time follows the pixel count, the square of the scale, so a large miss takes a large step.
-      ceiling = Math.max(floor,scale*Math.min(Q.step,Math.sqrt(limit/stats.frameMs)));
-      layout();
-    } else if (tier<3 && stats.frameMs<=Q.hopeless) tier++;
-    // The lighter tiers cannot rescue a frame this slow, so it goes straight to the still picture.
-    else if (stats.frameMs>Math.max(Q.stillMs,limit)) {
-      tier = 4;
-      resetPose();
+    report();
+    // Scrolling and a fresh start slow the frames for reasons that pass. Such a sample is not judged.
+    const spoiled = disturbed;
+    disturbed = false;
+    if (spoiled) strikes = calm = 0;
+    else judge(stats.frameMs);
+  }
+  function judge(ms) {
+    const slow = Math.max(Q.slow,limit), stall = Math.max(Q.stillMs,limit);
+    // A cut in resolution is judged once, by the first sample after it. If it did not pay, the pixels
+    // were never the cost: they come back and stay.
+    if (pending) {
+      pending = false;
+      if (ms>=beat) {
+        futile = true;
+        share = 1;
+        note('pixels back at '+ms.toFixed(0)+' ms');
+        return ms>stall ? freeze(ms) : layout();
+      }
     }
+    if (ms<=limit) {
+      strikes = resume = 0;
+      // What was given up was an answer to slow frames, and those may have passed. After a calm spell the
+      // scene asks for it back, the pixels first and then the effects, a few times at most.
+      if ((share<1 || tier) && tries<Q.retries && ++calm>=Q.calm<<tries) {
+        calm = 0;
+        tries++;
+        if (share<1) {
+          share = 1;
+          note('every pixel again');
+          layout();
+        } else {
+          resume = tier;
+          tier = 0;
+          note('effects again');
+        }
+      }
+      return;
+    }
+    calm = 0;
+    strikes++;
+    // Slow frames have two causes. Ask the display for its own rhythm before giving anything up.
+    if (asked<Q.probes) { holding = Q.probe; return; }
+    // One slow sample is a hiccup. Once a second one has confirmed it, each further slow sample takes the next step.
+    if (strikes<Q.confirm) return;
+    strikes = Q.confirm-1;
+    if (ms>Math.max(Q.hopeless,limit)) return freeze(ms);
+    if (tier<3 && (!vain || resume || ms>slow)) {
+      if (!tier) base = ms;
+      // After a try that failed, the effects return to where they were in one step.
+      tier = resume || (ms>slow ? 3 : tier+1);
+      resume = 0;
+      return note('effects '+(3-tier)+' of 3 at '+ms.toFixed(0)+' ms');
+    }
+    if (ms<=slow) {
+      // Effects that bought no speed were never the cost. They come back, once, and frames this slow are put up with.
+      if (tier===3 && !vain && ms>=base*Q.gain) {
+        vain = true;
+        tier = 0;
+        note('effects back at '+ms.toFixed(0)+' ms');
+      }
+      return;
+    }
+    // Under thirty frames a second with the effects off. Fewer pixels are tried once, where they could be enough.
+    if (share===1 && !futile && ms*Q.keep**2<=stall) {
+      beat = ms*Q.gain;
+      pending = true;
+      share = Q.keep;
+      note('fewer pixels at '+ms.toFixed(0)+' ms');
+      return layout();
+    }
+    if (ms>stall) freeze(ms);
+  }
+  // Too slow to read as motion. The still picture is drawn at full quality.
+  function freeze(ms) {
+    frozen = true;
+    frozenAt = performance.now();
+    note('still at '+ms.toFixed(0)+' ms');
+    resetPose();
   }
   // Holds the picture for a few frames and times the display. A power-saving mode that offers 30 frames
   // a second is not a reason to lower quality; a renderer that cannot keep up with a fast display is.
@@ -2000,8 +2103,13 @@ function build(T,RoundedBoxGeometry,fonts) {
       const rhythm = median(idle);
       idle.length = 0;
       if (rhythm<=Q.limit*.9) asked = Q.probes;
-      else if (rhythm<Q.capMax) { limit = rhythm*1.4; asked = Q.probes; }
-      else asked++;
+      else if (rhythm<Q.capMax) {
+        limit = rhythm*1.4;
+        asked = Q.probes;
+        // The sample that started this probe was measured against the old bar.
+        strikes = 0;
+        note('display paced at '+rhythm.toFixed(0)+' ms');
+      } else asked++;
       last = null;
       intervals.length = costs.length = 0;
     }
@@ -2074,10 +2182,12 @@ function build(T,RoundedBoxGeometry,fonts) {
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
 
     aspect.set(P.blur*height/width,P.blur);
-    blur.u.taps.value = tier>=1?P.lowTaps:P.taps;
+    // A picture that holds still is drawn with every effect.
+    const shed = still?0:tier;
+    blur.u.taps.value = shed>=1?P.lowTaps:P.taps;
     wall.u.haze.value = P.haze;
     final.u.exposure.value = P.exposure;
-    final.u.strength.value = tier>=2?0:P.bloom;
+    final.u.strength.value = shed>=2?0:P.bloom;
     r.info.reset();
     r.setRenderTarget(back);
     r.clear();
@@ -2086,7 +2196,7 @@ function build(T,RoundedBoxGeometry,fonts) {
     r.setRenderTarget(main);
     r.clear();
     wall.draw(main);
-    shadow.autoUpdate = tier<3;
+    shadow.autoUpdate = shed<3;
     shadow.needsUpdate = force || !(serial%2);
     r.render(focus,camera);
     if (final.u.strength.value>0) {
@@ -2108,11 +2218,12 @@ function build(T,RoundedBoxGeometry,fonts) {
       if (gl.isContextLost() || gl.getError()!==gl.NO_ERROR) throw Error('Incomplete first frame');
       clearTimeout(timeout);
       root.classList.add('gl-live');
+      born = performance.now();
     }
   }
 
   let time=0, last=null, px=0, py=0, aimX=0, aimY=0, rise=0;
-  const stationary = () => reduced.matches || tier===4;
+  const stationary = () => reduced.matches || frozen;
   const active = () => !failed && !hero.asleep && !stationary();
   let resetting = false, phaseStart = 0, duration = M.hold;
   let intro = active() ? 1 : 0;
@@ -2170,6 +2281,9 @@ function build(T,RoundedBoxGeometry,fonts) {
     cancelAnimationFrame(frame);
     last = null;
     intervals.length = costs.length = 0;
+    // The first sample after a restart is not judged, and a probe that was under way starts over.
+    disturbed = performance.now()-born>=Q.settle;
+    strikes = calm = holding = idle.length = 0;
     if (active()) frame = requestAnimationFrame(tick);
   }
   function layout() {
@@ -2180,6 +2294,14 @@ function build(T,RoundedBoxGeometry,fonts) {
     renderOnce();
   }
   on(document,'vela:phase',({detail}) => {
+    // A still picture gets one more chance to move, because the slow frames may have been a passing load.
+    if (frozen && !thawed && performance.now()-frozenAt>=Q.thaw) {
+      thawed = true;
+      frozen = false;
+      note('moving again');
+      layout();
+      schedule();
+    }
     resetting = !drag && !coast && active();
     phaseStart = time;
     duration = detail.hold>0 ? detail.hold/1000 : M.hold;
@@ -2192,11 +2314,18 @@ function build(T,RoundedBoxGeometry,fonts) {
     intro = speed = px = py = aimX = aimY = rise = 0;
     coast = false;
     yaw = M.yaw;
-    invalidate();
+    // The resolution depends on whether the picture moves, so this is a layout and not only a redraw.
+    screen.invalidate();
+    layout();
     schedule();
   }
   on(reduced,'change',resetPose);
-  on(window,'scroll',readScroll);
+  on(window,'scroll',() => {
+    // Scrolling spoils both a sample and a probe of the display. Neither counts.
+    disturbed = true;
+    holding = idle.length = 0;
+    readScroll();
+  });
   on(window,'resize',layout);
   observer = new ResizeObserver(layout);
   observer.observe(canvas);
@@ -2240,10 +2369,40 @@ function build(T,RoundedBoxGeometry,fonts) {
   }
   for (const name of ['pointerup','pointercancel','lostpointercapture']) on(band,name,release);
 
-  window.__stage = {cfg:CFG,renderOnce() { if (stationary()) yaw=M.yaw; layout(); },stats:()=>({...stats,scale,width:main.width,height:main.height,tier,limit})};
+  // A readout for judging a phone by eye. Add #stats to the address, or tap the hint five times.
+  function report() {
+    if (!readout) return;
+    const ms = stats.frameMs;
+    readout.textContent = [
+      scale.toFixed(2)+' of '+(devicePixelRatio||1).toFixed(2)+', '+main.width+' × '+main.height,
+      (ms ? ms.toFixed(0)+' ms, script '+stats.cpuMs.toFixed(0) : 'no sample')+', bar '+limit.toFixed(0)+
+        ', effects '+(stationary()?3:3-tier)+' of 3, '+(stationary()?'still':'moving'),
+      ...events
+    ].join('\n');
+  }
+  function inspect() {
+    if (readout) return;
+    readout = document.createElement('pre');
+    readout.setAttribute('aria-hidden','true');
+    readout.style.cssText = 'position:fixed;z-index:99;left:8px;bottom:8px;max-width:calc(100vw - 16px);margin:0;'+
+      'padding:8px 10px;border-radius:8px;background:#07120e;color:#effff8;font:12px/1.4 '+CFG.ui.font+
+      ';white-space:pre-wrap;pointer-events:none';
+    document.body.append(readout);
+    report();
+  }
+  let taps = 0, tapped = 0;
+  on(figure.querySelector('.hint'),'click',e => {
+    taps = e.timeStamp-tapped<500 ? taps+1 : 1;
+    tapped = e.timeStamp;
+    if (taps===5) inspect();
+  });
+
+  window.__stage = {cfg:CFG,renderOnce() { if (stationary()) yaw=M.yaw; layout(); },
+    stats:()=>({...stats,scale,share,width:main.width,height:main.height,tier,still:stationary(),limit,log:[...events]})};
   resize();
   draw(true);
   schedule();
+  if (location.hash==='#stats') inspect();
   if (document.fonts.status==='loading') fonts.then(() => { if (!failed) invalidate(); },fallback);
 }
 
